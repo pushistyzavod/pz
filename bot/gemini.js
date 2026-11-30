@@ -62,6 +62,10 @@ async function ask({ system, prompt, search = false, schema = null, maxTokens = 
   if (!data) throw lastError;
   const cand = (data.candidates || [])[0];
   const text = cand && cand.content && (cand.content.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+  // Ответ оборвался по лимиту (часть лимита съедают «размышления» модели) — повторяем с лимитом вдвое больше
+  if (cand && cand.finishReason === 'MAX_TOKENS' && maxTokens < 32000) {
+    return ask({ system, prompt, search, schema, maxTokens: Math.min(maxTokens * 2, 32000), images, fast });
+  }
   if (!cand || !text || (cand.finishReason && cand.finishReason !== 'STOP')) {
     throw new GeminiError(`Gemini не вернул ответ (${(cand && cand.finishReason) || 'пусто'})`);
   }

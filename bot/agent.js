@@ -137,7 +137,12 @@ async function research(topic) {
   // Поиск Gemini иногда отвечает без ссылок на источники — тогда спрашиваем ещё раз
   let best = { notes: '', sources: [] };
   for (let attempt = 1; attempt <= 3 && best.sources.length < 3; attempt++) {
-    const r = await ask({ system, prompt, search: true, maxTokens: 6000, fast: attempt === 3 });
+    // модель тратит часть лимита на «размышления» — запас побольше; обрыв по лимиту — повод для новой попытки
+    let r;
+    try { r = await ask({ system, prompt, search: true, maxTokens: 16000, fast: attempt === 3 }); } catch (err) {
+      console.log(`    поиск не удался (${err.message}), пробую ещё раз`);
+      continue;
+    }
     const seen = new Set();
     const sources = [];
     for (const s of r.sources) {
@@ -279,6 +284,15 @@ async function makeDraft() {
   }
   if (fc.bodyHtml && words(fc.bodyHtml) >= 600) article.bodyHtml = fc.bodyHtml;
   if (Array.isArray(fc.faq) && fc.faq.length >= 3) article.faq = fc.faq;
+  // Фактчекер убрал непроверенное и текст стал коротким — дописываем на проверенных фактах; короткую статью не отправляем
+  if (words(article.bodyHtml) < 800) {
+    console.log(`    текст короткий (${words(article.bodyHtml)} слов) — дописываю`);
+    const longer = await write(topic, res, `Статья слишком короткая (${words(article.bodyHtml)} слов), нужно 1200–1600. Сохрани всё проверенное из текста ниже и расширь его ТОЛЬКО за счёт фактов из блока «Найденные факты» и данных о фабрике: практические шаги, чек-листы, примеры, ответы на вопросы заказчика. Ничего не выдумывай.\n\n${article.bodyHtml}`);
+    const fc2 = await factCheck(longer, res);
+    const body = fc2.bodyHtml && words(fc2.bodyHtml) >= 600 ? fc2.bodyHtml : longer.bodyHtml;
+    if (words(body) > words(article.bodyHtml)) article = { ...longer, bodyHtml: body, faq: Array.isArray(fc2.faq) && fc2.faq.length >= 3 ? fc2.faq : longer.faq };
+    if (words(article.bodyHtml) < 700) throw new Error(`статья получилась слишком короткой (${words(article.bodyHtml)} слов) — не отправляю`);
+  }
 
   console.log('Рисую 3 варианта обложки…');
   const { pickPhotos } = require('./photos');

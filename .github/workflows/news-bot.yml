@@ -83,7 +83,8 @@ jobs:
           git config user.email "bot@pushistyzavod.ru"
           git add generator/data/news-posts.json prototype/news prototype/news.html prototype/sitemap.xml prototype/images/news bot/drafts
           git commit -m "Новости: обновление через Telegram-бота" || true
-          git pull --rebase origin main
+          git checkout -- bot/package.json 2>/dev/null || true
+          git pull --rebase --autostash origin main
           git push origin HEAD:main
 
       # Ответы и подтверждение сообщений — только после того, как изменения сохранены
@@ -99,7 +100,8 @@ jobs:
           node bot/agent.js
           git add bot/drafts
           git commit -m "SEO-агент: новый черновик статьи"
-          git pull --rebase origin main
+          git checkout -- bot/package.json 2>/dev/null || true
+          git pull --rebase --autostash origin main
           git push origin HEAD:main
           node bot/agent.js notify
 

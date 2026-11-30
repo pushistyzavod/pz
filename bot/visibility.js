@@ -1,6 +1,7 @@
 // Агент-разведчик: раз в неделю задаёт нейросети (Gemini + поиск Google) вопросы,
 // которые задают заказчики, и смотрит, на каком месте в ответе «Пушистый Завод»
-// и кто стоит выше. История — bot/visibility.json, отчёт — владельцу в Telegram.
+// и кто стоит выше, а также реальные позиции сайта в Яндексе (Вебмастер).
+// История — bot/visibility.json, отчёт — владельцу в Telegram.
 // Запуск: node bot/visibility.js         — проверить и сохранить
 //         node bot/visibility.js notify  — отправить отчёт по последней проверке
 const fs = require('fs');
@@ -35,6 +36,33 @@ function names(text) {
     .replace(/^\s*(?:\*\*)?\d+[.)]\s*/, '').replace(/\*\*/g, '').split(/\s[—–-]\s|:|\(/)[0].trim().slice(0, 50));
 }
 
+// Реальные позиции в поиске Яндекса из Яндекс Вебмастера (нужен YANDEX_WEBMASTER_TOKEN):
+// популярные запросы за последнюю неделю — показы, клики, средняя позиция
+async function yandexQueries() {
+  const token = process.env.YANDEX_WEBMASTER_TOKEN;
+  if (!token) return null;
+  const api = (url) => fetch(`https://api.webmaster.yandex.net/v4${url}`, { headers: { Authorization: `OAuth ${token}` }, signal: AbortSignal.timeout(30000) }).then((r) => r.json());
+  try {
+    const { user_id: uid } = await api('/user');
+    if (!uid) return { error: 'токен Вебмастера не работает' };
+    const host = encodeURIComponent('https:pushistyzavod.ru:443');
+    const data = await api(`/user/${uid}/hosts/${host}/search-queries/popular?order_by=TOTAL_SHOWS&query_indicator=TOTAL_SHOWS&query_indicator=TOTAL_CLICKS&query_indicator=AVG_SHOW_POSITION&limit=100`);
+    if (data.error_code === 'HOST_NOT_LOADED') return { error: 'Яндекс ещё собирает данные о сайте — позиции появятся через несколько дней' };
+    if (data.error_code) return { error: `Вебмастер: ${data.error_message}` };
+    return {
+      from: data.date_from, to: data.date_to,
+      queries: (data.queries || []).map((q) => ({
+        text: q.query_text,
+        shows: Math.round(q.indicators.TOTAL_SHOWS || 0),
+        clicks: Math.round(q.indicators.TOTAL_CLICKS || 0),
+        position: q.indicators.AVG_SHOW_POSITION ? Math.round(q.indicators.AVG_SHOW_POSITION * 10) / 10 : null,
+      })),
+    };
+  } catch (e) {
+    return { error: `Вебмастер недоступен: ${e.message}` };
+  }
+}
+
 async function check() {
   const results = [];
   for (const q of QUERIES) {
@@ -52,7 +80,7 @@ async function check() {
     }
   }
   const history = fs.existsSync(HISTORY) ? JSON.parse(fs.readFileSync(HISTORY, 'utf8')) : [];
-  history.push({ date: new Date().toISOString().slice(0, 10), results });
+  history.push({ date: new Date().toISOString().slice(0, 10), results, yandex: await yandexQueries() });
   fs.writeFileSync(HISTORY, JSON.stringify(history.slice(-26), null, 2) + '\n');
   return history;
 }
@@ -74,7 +102,25 @@ function report(history) {
   const rivals = {};
   last.results.forEach((r) => (r.top || []).forEach((n) => { if (!US.test(n)) rivals[n] = (rivals[n] || 0) + 1; }));
   const topRivals = Object.entries(rivals).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, c]) => `${n} (${c})`).join(', ');
-  return `🔎 Видимость в нейросетях — ${last.date}\n\nВ ответе: ${ok.length} из ${last.results.length} вопросов · среднее место: ${avg}\n\n${lines.join('\n\n')}\n\nЧаще всего советуют: ${topRivals || '—'}\n\nПроверка через Gemini с поиском Google; ChatGPT и Алиса отвечают похоже, но не один в один.`.slice(0, 4000);
+  return `🔎 Видимость сайта — ${last.date}${yandexReport(last.yandex)}
+
+🤖 В ответах нейросетей:\nВ ответе: ${ok.length} из ${last.results.length} вопросов · среднее место: ${avg}\n\n${lines.join('\n\n')}\n\nЧаще всего советуют: ${topRivals || '—'}\n\nПроверка через Gemini с поиском Google; ChatGPT и Алиса отвечают похоже, но не один в один.`.slice(0, 4000);
+}
+
+// Блок про Яндекс: запросы в топ-3 и «почти в топе» (4–15 место) — их легче всего поднять
+function yandexReport(y) {
+  if (!y) return '';
+  if (y.error) return `\n\n🔍 Яндекс: ${y.error}`;
+  const q = y.queries.filter((x) => x.position);
+  if (!q.length) return '\n\n🔍 Яндекс: показов в поиске за неделю пока нет';
+  const top = q.filter((x) => x.position <= 3).slice(0, 5);
+  const near = q.filter((x) => x.position > 3 && x.position <= 15).slice(0, 5);
+  const shows = q.reduce((a, x) => a + x.shows, 0);
+  const clicks = q.reduce((a, x) => a + x.clicks, 0);
+  const line = (x) => `• ${x.text} — ${x.position} место, ${x.shows} показов, ${x.clicks} кликов`;
+  return `\n\n🔍 Яндекс (${y.from.slice(0, 10)} — ${y.to.slice(0, 10)}): ${shows} показов, ${clicks} кликов`
+    + (top.length ? `\n\nВ топ-3:\n${top.map(line).join('\n')}` : '')
+    + (near.length ? `\n\nПочти в топе (4–15 место) — над ними работают помощники:\n${near.map(line).join('\n')}` : '');
 }
 
 async function main() {
@@ -90,4 +136,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { QUERIES, check, report };
+module.exports = { QUERIES, check, report, yandexQueries };

@@ -16,7 +16,11 @@ const HISTORY = path.join(__dirname, 'visibility.json');
 function visibilitySummary() {
   if (!fs.existsSync(HISTORY)) return 'Замеров ещё нет.';
   const history = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
-  return history.slice(-3).map((h) => `${h.date}:\n${h.results.map((r) => `- ${r.q} → ${r.error ? 'ошибка' : r.rank > 0 ? r.rank + ' место' : 'нет в списке'}; советуют: ${(r.top || []).slice(0, 3).join(', ')}`).join('\n')}`).join('\n\n');
+  const ai = history.slice(-3).map((h) => `${h.date}:\n${h.results.map((r) => `- ${r.q} → ${r.error ? 'ошибка' : r.rank > 0 ? r.rank + ' место' : 'нет в списке'}; советуют: ${(r.top || []).slice(0, 3).join(', ')}`).join('\n')}`).join('\n\n');
+  // реальные позиции в Яндексе: запросы на 4–15 месте — главный резерв роста
+  const y = history[history.length - 1].yandex;
+  const near = y && y.queries ? y.queries.filter((q) => q.position > 3 && q.position <= 15).slice(0, 15) : [];
+  return `Ответы нейросетей:\n${ai}${near.length ? `\n\nПоиск Яндекса — запросы почти в топе (средняя позиция, показы за неделю):\n${near.map((q) => `- ${q.text}: ${q.position} место, ${q.shows} показов`).join('\n')}` : ''}`;
 }
 
 function siteSummary() {
@@ -48,7 +52,7 @@ ${visibilitySummary()}
       type: 'OBJECT',
       properties: {
         summary: { type: 'STRING', description: '2–3 предложения: что изменилось и главный вывод недели' },
-        articleTopics: { type: 'ARRAY', items: { type: 'STRING' }, description: '3 темы статей для блога под слабые вопросы — не повторяют уже написанные' },
+        articleTopics: { type: 'ARRAY', items: { type: 'STRING' }, description: '3 темы статей для блога под слабые вопросы и запросы Яндекса на 4–15 месте — не повторяют уже написанные' },
         ownerTasks: {
           type: 'ARRAY',
           items: { type: 'OBJECT', properties: { task: { type: 'STRING' }, why: { type: 'STRING' }, how: { type: 'STRING', description: 'конкретные шаги и ссылка на площадку' }, minutes: { type: 'INTEGER' } }, required: ['task', 'why', 'how', 'minutes'] },
