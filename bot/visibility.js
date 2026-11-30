@@ -104,7 +104,7 @@ function report(history) {
   const topRivals = Object.entries(rivals).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, c]) => `${n} (${c})`).join(', ');
   return `🔎 Видимость сайта — ${last.date}${yandexReport(last.yandex)}
 
-🤖 В ответах нейросетей:\nВ ответе: ${ok.length} из ${last.results.length} вопросов · среднее место: ${avg}\n\n${lines.join('\n\n')}\n\nЧаще всего советуют: ${topRivals || '—'}\n\nПроверка через Gemini с поиском Google; ChatGPT и Алиса отвечают похоже, но не один в один.`.slice(0, 4000);
+🤖 В ответах нейросетей:\nВ ответе: ${ok.length} из ${last.results.length} вопросов · среднее место: ${avg}\n\n${lines.join('\n\n')}\n\nЧаще всего советуют: ${topRivals || '—'}\n\nПроверка через Gemini с поиском Google; ChatGPT и Алиса отвечают похоже, но не один в один.`.slice(0, 3500);
 }
 
 // Блок про Яндекс: запросы в топ-3 и «почти в топе» (4–15 место) — их легче всего поднять
@@ -123,11 +123,20 @@ function yandexReport(y) {
     + (near.length ? `\n\nПочти в топе (4–15 место) — над ними работают помощники:\n${near.map(line).join('\n')}` : '');
 }
 
+// Что помощники сделали за неделю: статья (bot/agent.js publish) и города (bot/geo.js)
+function doneThisWeek() {
+  const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '.out', f), 'utf8')); } catch (e) { return []; } };
+  const articles = read('published.json');
+  const cities = read('geo.json');
+  if (!articles.length && !cities.length) return '';
+  return `\n\n✅ Сделано за неделю:${articles.map((a) => `\n• Новая статья: «${a.title}»\n  ${a.url}`).join('')}${cities.length ? `\n• Обновлены страницы городов: ${cities.map((c) => c.city).join(', ')}` : ''}`;
+}
+
 async function main() {
   if (process.argv[2] === 'notify') {
     const owner = String(process.env.TELEGRAM_ALLOWED_IDS || '').split(/[\s,;]+/).filter(Boolean)[0];
     const history = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
-    await require('./telegram').sendMessage(owner, report(history));
+    await require('./telegram').sendMessage(owner, (report(history) + doneThisWeek()).slice(0, 4000));
     return;
   }
   const history = await check();

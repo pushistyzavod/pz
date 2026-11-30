@@ -201,6 +201,7 @@
     "/dlya-biznesa/"
   ],
   "articles": [
+    "/news/kto-delaet-igrushki-talismany-dlya-meropriyatiy/",
     "/news/proizvodstvo-igrushek-signalny-obrazets/",
     "/news/proizvoditel-korporativnyh-maskotov-v-rossii/",
     "/news/korporativnyj-merch-trendy-2027/",
@@ -235,8 +236,8 @@
   "counts": {
     "landings": 195,
     "hubs": 1,
-    "articles": 20,
+    "articles": 21,
     "core": 8,
-    "total": 224
+    "total": 225
   }
 }

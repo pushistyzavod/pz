@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// SEO-агент блога: раз в неделю готовит статью и присылает владельцу в Telegram на одобрение.
+// SEO-агент блога: раз в неделю готовит статью, сам выбирает обложку и публикует её (автопилот).
+// Владельцу приходит только недельный отчёт (bot/visibility.js) со ссылкой на статью.
 //
 //   node bot/agent.js          — выбрать тему, найти факты, написать, проверить, сохранить черновик
-//   node bot/agent.js notify   — отправить подготовленные черновики владельцу (после git push)
+//   node bot/agent.js publish  — выбрать лучшую обложку и опубликовать новые черновики
+//   node bot/agent.js notify   — отправить черновики владельцу (ручной режим, сейчас не используется)
 //   node bot/agent.js --dry    — то же, что без аргументов, но ничего не отправлять (для проверки)
 //
 // Черновики лежат в bot/drafts/<id>.json. Публикует их poll.js, когда владелец
@@ -323,6 +325,45 @@ async function makeDraft() {
   return draft;
 }
 
+// Автопилот: нейросеть смотрит на 3 обложки и выбирает лучшую — по теме, без надписей и искажений
+async function bestCover(d, photos) {
+  try {
+    const { text } = await ask({
+      fast: true,
+      maxTokens: 2000,
+      images: photos.map((p) => ({ mime: 'image/jpeg', data: fs.readFileSync(path.join(DRAFTS, p.file)) })),
+      system: 'Ты фоторедактор делового блога фабрики мягких игрушек.',
+      prompt: `Статья: «${d.article.h1}». Выше ${photos.length} варианта обложки по порядку. Выбери лучшую: подходит к теме, выглядит как настоящее фото, без надписей и букв, без искажённых предметов, лиц и лишних конечностей. Ответь JSON: {"best": номер от 1 до ${photos.length}}`,
+      schema: { type: 'OBJECT', properties: { best: { type: 'INTEGER' } }, required: ['best'] },
+    });
+    const n = JSON.parse(text).best;
+    return n >= 1 && n <= photos.length ? n - 1 : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+// Публикуем все неопубликованные черновики (обычно один — статья этой недели)
+async function publishAll() {
+  const published = [];
+  for (const d of readDrafts().filter((x) => x.status === 'pending')) {
+    const photos = (d.photos || []).filter((p) => fs.existsSync(path.join(DRAFTS, p.file)));
+    if (!photos.length) { console.log(`${d.id}: нет обложек — пропускаю`); continue; }
+    const i = await bestCover(d, photos);
+    const ph = photos[i];
+    const result = site.publish({
+      article: d.article, photo: fs.readFileSync(path.join(DRAFTS, ph.file)), photoSize: { width: ph.width, height: ph.height },
+      updateId: `agent-${d.id}`, category: 'Статьи', coverCaption: ph.caption,
+    });
+    fs.writeFileSync(path.join(DRAFTS, `${d.id}.json`), JSON.stringify({ ...d, status: 'published', slug: result.slug, photo: ph.file, decidedAt: new Date().toISOString(), auto: true }, null, 2) + '\n');
+    published.push({ title: result.title, url: result.url });
+    console.log(`Опубликовано (обложка ${i + 1}): ${result.url}`);
+  }
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'published.json'), JSON.stringify(published));
+  if (process.env.GITHUB_OUTPUT && published.length) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=true\nurls=${published.map((p) => p.url).join(' ')}\n`);
+}
+
 async function notify() {
   const tg = require('./telegram');
   const file = path.join(OUT, 'agent.json');
@@ -366,7 +407,7 @@ async function addPhotos(id) {
 
 if (require.main === module) {
   const mode = process.argv[2];
-  (mode === 'notify' ? notify() : mode === 'photos' ? addPhotos(process.argv[3]) : makeDraft()).catch(async (err) => {
+  (mode === 'notify' ? notify() : mode === 'publish' ? publishAll() : mode === 'photos' ? addPhotos(process.argv[3]) : makeDraft()).catch(async (err) => {
     console.error(err);
     // последняя попытка в GitHub (AGENT_LAST_TRY) — сообщаем владельцу, чтобы сбой не был тихим
     if (process.env.AGENT_LAST_TRY) {
