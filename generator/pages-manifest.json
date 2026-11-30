@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-20",
+  "generated": "2026-11-30",
   "landings": [
     "/mascots/",
     "/rostovye-maskoty/",
@@ -201,6 +201,7 @@
     "/dlya-biznesa/"
   ],
   "articles": [
+    "/news/proizvodstvo-igrushek-signalny-obrazets/",
     "/news/proizvoditel-korporativnyh-maskotov-v-rossii/",
     "/news/korporativnyj-merch-trendy-2027/",
     "/news/fabrika-mjagkih-igrushek-optom-zakaz-100-shtuk/",
@@ -234,8 +235,8 @@
   "counts": {
     "landings": 195,
     "hubs": 1,
-    "articles": 19,
+    "articles": 20,
     "core": 8,
-    "total": 223
+    "total": 224
   }
 }

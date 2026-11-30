@@ -405,6 +405,17 @@ function citiesBlock(all) {
 }
 
 /* ---------- Сборка посадочной страницы ---------- */
+
+// Местный блок страницы города от гео-агента (bot/geo.js): свежие поводы и события города
+function localBlock(p) {
+  if (!p.local) return '';
+  const items = (p.local.list || []).map((li) => `<li>${esc(li)}</li>`).join('');
+  return `<section style="padding-top:0"><div class="container">
+  <h2>${esc(p.local.h2)}</h2>
+  <div class="prose">${(p.local.paras || []).map((t) => `<p>${esc(t)}</p>`).join('')}${items ? `<ul>${items}</ul>` : ''}</div>
+</div></section>`;
+}
+
 function renderLanding(p, all) {
 
   const schemas = [
@@ -428,6 +439,7 @@ function renderLanding(p, all) {
     + hero(p)
     + introBlock(p)
     + extraBlock(p)
+    + localBlock(p)
     // lean: страницы городов и отраслей без кейсов — без самых общих блоков, чтобы основной текст был уникальным
     + (p.lean ? '' : benefitsBlock(p))
 

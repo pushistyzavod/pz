@@ -98,6 +98,15 @@ landings.forEach((p) => {
   p.lean = true;
 });
 landings.forEach((p) => { if (p.cluster === 'cities') p.lean = true; });
+// Гео-агент (bot/geo.js): свежий местный блок и вопросы-ответы на страницах городов
+const GEO = fs.existsSync(path.join(__dirname, 'data', 'geo-boost.json')) ? require('./data/geo-boost.json') : {};
+landings.forEach((p) => {
+  const g = GEO[p.slug];
+  if (!g) return;
+  p.local = g;
+  p.faq = [...(g.faq || []), ...(p.faq || [])].slice(0, 8);
+  p.lastmod = g.updated;
+});
 // Ротация отзывов и кейсов: разные страницы показывают разные подборки (анти-дубли контента)
 landings.forEach((p, i) => {
   if (!p.reviewOffset) p.reviewOffset = i % 5;
@@ -317,7 +326,7 @@ function urlEntry(loc, priority, changefreq, lastmod) {
 }
 const smUrls = [];
 CORE.filter((c) => !c.noindexSitemap).forEach((c) => smUrls.push(urlEntry(c.url, c.priority, 'weekly')));
-landings.filter((p) => !p.noindex).forEach((p) => smUrls.push(urlEntry(p.url, p.cluster === 'cities' ? '0.6' : '0.8', 'monthly')));
+landings.filter((p) => !p.noindex).forEach((p) => smUrls.push(urlEntry(p.url, p.cluster === 'cities' ? '0.6' : '0.8', 'monthly', p.lastmod)));
 smUrls.push(urlEntry('/kontakty/', '0.8', 'monthly')); // страницу собирает contacts.js
 smUrls.push(urlEntry(hubDlyaBiznesa.url, '0.8', 'monthly'));
 articles.forEach((a) => smUrls.push(urlEntry(a.url, '0.6', 'monthly', a.date)));
