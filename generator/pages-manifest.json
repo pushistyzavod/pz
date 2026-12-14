@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-14",
   "landings": [
     "/mascots/",
     "/rostovye-maskoty/",
@@ -201,6 +201,7 @@
     "/dlya-biznesa/"
   ],
   "articles": [
+    "/news/gde-zakazat-pvh-figurki-s-logotipom/",
     "/news/kto-delaet-igrushki-talismany-dlya-meropriyatiy/",
     "/news/proizvodstvo-igrushek-signalny-obrazets/",
     "/news/proizvoditel-korporativnyh-maskotov-v-rossii/",
@@ -236,8 +237,8 @@
   "counts": {
     "landings": 195,
     "hubs": 1,
-    "articles": 21,
+    "articles": 22,
     "core": 8,
-    "total": 225
+    "total": 226
   }
 }
