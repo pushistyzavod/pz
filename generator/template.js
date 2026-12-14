@@ -543,6 +543,20 @@ function coverFigure(cv) {
   return `<figure style="margin:0 0 26px"><img src="${cv.src}" alt="${esc(cv.alt)}" width="${cv.width}" height="${cv.height}" style="width:100%;height:auto;border-radius:20px" fetchpriority="high" decoding="async">`
     + `<figcaption style="margin-top:8px;font-size:12px;color:#8a8f9c">Фото: <a href="${esc(c.url)}" target="_blank" rel="noopener nofollow" style="color:inherit">${who}</a>, ${esc(c.license)}</figcaption></figure>`;
 }
+// Подписи колонок у ячеек таблиц статей (data-label): на телефоне таблица
+// показывается карточками — строка за строкой, у каждого значения своя подпись
+function labelTables(html) {
+  return String(html).replace(/<table[^>]*>[\s\S]*?<\/table>/g, (table) => {
+    const head = (table.match(/<tr[^>]*>([\s\S]*?)<\/tr>/) || [])[1] || '';
+    if (!/<th/.test(head)) return table;
+    const labels = [...head.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim());
+    return table.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, (row) => {
+      let n = 0;
+      return row.replace(/<td(\s[^>]*)?>/g, (td, attrs = '') => (labels[n] ? `<td${attrs} data-label="${labels[n++]}">` : (n++, td)));
+    });
+  });
+}
+
 function renderArticle(a, all) {
   const schemas = [jsonldOrganization(), jsonldBreadcrumb(a.crumbs), jsonldArticle(a), a.faq ? jsonldFAQ(a.faq) : null].filter(Boolean);
   const related = (a.related || []).map((slug) => {
@@ -559,7 +573,7 @@ function renderArticle(a, all) {
     ${a.author ? authorByline(a.author) : ''}
   </div>
 </div></section>`
-    + `<section style="padding-top:26px"><div class="container"><div class="article">${a.cover ? coverFigure(a.cover) : ''}${a.body}${a.bodyExtra || ''}</div></div></section>`
+    + `<section style="padding-top:26px"><div class="container"><div class="article">${a.cover ? coverFigure(a.cover) : ''}${labelTables(a.body)}${labelTables(a.bodyExtra || '')}</div></div></section>`
 
     + (a.faq ? faqBlock(a) : '')
     + ctaBlock(a)
@@ -567,6 +581,6 @@ function renderArticle(a, all) {
 }
 
 // Версия css/js в адресах (?v=…) — меняется при каждом изменении site.js, чтобы обновился кэш
-const ASSET_VERSION = '20261031';
+const ASSET_VERSION = '20261214';
 
 module.exports = { renderLanding, renderHub, renderArticle, jsonldOrganization, jsonldLocalBusiness, jsonldBreadcrumb, head, breadcrumbs, ctaBlock, reviewPick, reviewCards, esc, ASSET_VERSION };

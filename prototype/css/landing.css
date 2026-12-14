@@ -226,7 +226,16 @@ h2 span{background:linear-gradient(100deg,var(--blue) 5%,#8d7ff0 55%,var(--pink)
   /* Таблицы не вылезают за поля: горизонтальный скролл внутри блока */
   .price-tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
   .price-tbl th,.price-tbl td{padding:11px 14px;font-size:13.5px}
-  .article table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  /* Таблицы статей на телефоне — карточками: строка = карточка, у значений подписи колонок (data-label) */
+  .article table,.article tbody,.article tr,.article td{display:block;width:100%}
+  .article table{border:0;font-size:15px}
+  .article thead,.article tr:has(th){display:none}
+  .article tr{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:0 0 12px;background:#fff}
+  .article td{border:0;padding:8px 0}
+  .article td+td{border-top:1px dashed var(--line)}
+  .article td:first-child{font-weight:700}
+  .article td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:2px}
+  .article td:first-child::before{display:none}
   .article h2{font-size:22px}
   .lead{font-size:15.5px}
   .faq summary{padding:15px 16px;font-size:14.5px}

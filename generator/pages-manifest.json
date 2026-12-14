@@ -201,6 +201,7 @@
     "/dlya-biznesa/"
   ],
   "articles": [
+    "/news/sertifikat-na-myagkie-igrushki-tr-ts-008-2011/",
     "/news/gde-zakazat-pvh-figurki-s-logotipom/",
     "/news/kto-delaet-igrushki-talismany-dlya-meropriyatiy/",
     "/news/proizvodstvo-igrushek-signalny-obrazets/",
@@ -237,8 +238,8 @@
   "counts": {
     "landings": 195,
     "hubs": 1,
-    "articles": 22,
+    "articles": 23,
     "core": 8,
-    "total": 226
+    "total": 227
   }
 }
