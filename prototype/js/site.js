@@ -1,6 +1,6 @@
 /*
  * Единый хедер и футер для всего сайта «Пушистый Завод».
- * Подключается на каждой странице: <script src="/prototype/js/site.js?v=20261014"></script>
+ * Подключается на каждой странице: <script src="/prototype/js/site.js?v=20261218"></script>
  * Скрипт удаляет старые .topbar / header.nav / footer и вставляет одинаковые для всех страниц.
  */
 (function () {
@@ -451,7 +451,8 @@
         if (payload.product) {
           payload.message = 'Интересует: ' + payload.product;
         }
-        payload._t0 = formT0;
+        // сколько секунд форма была открыта — по часам самого устройства
+        payload._dt = Date.now() - formT0;
 
         // Клиентская валидация телефона и почты (не даём отправить с ошибкой)
         if (!/^[+\d][\d\s()\-]{6,20}$/.test(String(payload.phone || '').trim())) {

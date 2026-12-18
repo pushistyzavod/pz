@@ -264,8 +264,11 @@ function rejectSubmission(req, res, successMessage) {
     return true;
   }
   // Time-trap: отправка быстрее 2 сек после показа формы → бот
-  const t0 = Number(body._t0);
-  if (t0 && Date.now() - t0 < 2000) {
+  // _dt — сколько форма была открыта, по часам устройства. Старый site.js из кэша
+  // присылает _t0 (время устройства): у телефонов с часами, спешащими на секунды,
+  // разница с сервером выходит отрицательной — это не бот, такие заявки пропускаем.
+  const dt = body._dt != null ? Number(body._dt) : body._t0 ? Date.now() - Number(body._t0) : NaN;
+  if (dt >= 0 && dt < 2000) {
     console.warn('🚫 Спам отсеян (слишком быстрая отправка), IP:', clientIp(req));
     res.json({ status: 'success', message: successMessage });
     return true;
@@ -291,8 +294,8 @@ function rejectSubmission(req, res, successMessage) {
 app.post('/api/form', async (req, res) => {
   if (rejectSubmission(req, res, 'Спасибо! Ваша заявка принята.')) return;
 
-  // website и _t0 — служебные антиспам-поля, в заявку и письмо не попадают
-  const { formName, formPage, name, email, phone, message, comment, website, _t0, ...customFields } = req.body || {};
+  // website, _t0 и _dt — служебные антиспам-поля, в заявку и письмо не попадают
+  const { formName, formPage, name, email, phone, message, comment, website, _t0, _dt, ...customFields } = req.body || {};
 
   const data = {
     formName: formName || req.body.formname || 'unnamed',
