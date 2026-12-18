@@ -1,6 +1,6 @@
 /*
  * Единый хедер и футер для всего сайта «Пушистый Завод».
- * Подключается на каждой странице: <script src="/prototype/js/site.js?v=20261218"></script>
+ * Подключается на каждой странице: <script src="/prototype/js/site.js?v=20261219"></script>
  * Скрипт удаляет старые .topbar / header.nav / footer и вставляет одинаковые для всех страниц.
  */
 (function () {
@@ -540,8 +540,8 @@
     if (!anchor) return;
     var base = '/prototype/images/works/carousel/';
     var imgs = [];
-    for (var i = 1; i <= 21; i++) { imgs.push('toy-' + (i < 10 ? '0' + i : i) + '.png'); }
-    var items = imgs.map(function (f) { return '<img src="' + base + f + '?v=20260834" alt="Пример работы фабрики «Пушистый Завод»" loading="lazy" decoding="async">'; }).join('');
+    for (var i = 1; i <= 21; i++) { imgs.push('toy-' + (i < 10 ? '0' + i : i) + '.webp'); }
+    var items = imgs.map(function (f) { return '<img src="' + base + f + '?v=20261218" alt="Пример работы фабрики «Пушистый Завод»" loading="lazy" decoding="async">'; }).join('');
     var html = '<section class="nworks" aria-label="Наши новые работы"><div class="nworks-bar">Наши новые работы</div>'
       + '<div class="nworks-view"><div class="nworks-track">' + items + items + '</div></div></section>';
     anchor.insertAdjacentHTML('afterend', html);

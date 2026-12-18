@@ -37,27 +37,43 @@ function names(text) {
 }
 
 // Реальные позиции в поиске Яндекса из Яндекс Вебмастера (нужен YANDEX_WEBMASTER_TOKEN):
-// популярные запросы за последнюю неделю — показы, клики, средняя позиция
+// запросы за последние 2 недели — показы, клики, средняя позиция.
+// Берём «Управление группами / аналитику запросов» (query-analytics): список
+// «популярных запросов» у сайта пустой, а здесь все запросы.
 async function yandexQueries() {
   const token = process.env.YANDEX_WEBMASTER_TOKEN;
   if (!token) return null;
-  const api = (url) => fetch(`https://api.webmaster.yandex.net/v4${url}`, { headers: { Authorization: `OAuth ${token}` }, signal: AbortSignal.timeout(30000) }).then((r) => r.json());
+  const api = (url, body) => fetch(`https://api.webmaster.yandex.net/v4${url}`, {
+    method: body ? 'POST' : 'GET',
+    headers: { Authorization: `OAuth ${token}`, 'Content-Type': 'application/json' },
+    body: body && JSON.stringify(body),
+    signal: AbortSignal.timeout(30000),
+  }).then((r) => r.json());
   try {
     const { user_id: uid } = await api('/user');
     if (!uid) return { error: 'токен Вебмастера не работает' };
-    const host = encodeURIComponent('https:pushistyzavod.ru:443');
-    const data = await api(`/user/${uid}/hosts/${host}/search-queries/popular?order_by=TOTAL_SHOWS&query_indicator=TOTAL_SHOWS&query_indicator=TOTAL_CLICKS&query_indicator=AVG_SHOW_POSITION&limit=100`);
+    const url = `/user/${uid}/hosts/${encodeURIComponent('https:pushistyzavod.ru:443')}/query-analytics/list`;
+    const body = (date) => ({ offset: 0, limit: 500, device_type_indicator: 'ALL', text_indicator: 'QUERY', region_ids: [], filters: {}, sort_by_date: { date, statistic_field: 'IMPRESSIONS', by: 'DESC' } });
+    let data = await api(url, body(new Date(Date.now() - 5 * 864e5).toISOString().slice(0, 10)));
+    // данные доступны с задержкой в несколько дней — Яндекс сам называет последний доступный день
+    const last = data.error_code === 'RESTRICTIONS_VIOLATED' && /(\d{4}-\d\d-\d\d)\)?\s*$/.exec(data.error_message || '');
+    if (last) data = await api(url, body(last[1]));
     if (data.error_code === 'HOST_NOT_LOADED') return { error: 'Яндекс ещё собирает данные о сайте — позиции появятся через несколько дней' };
     if (data.error_code) return { error: `Вебмастер: ${data.error_message}` };
-    return {
-      from: data.date_from, to: data.date_to,
-      queries: (data.queries || []).map((q) => ({
-        text: q.query_text,
-        shows: Math.round(q.indicators.TOTAL_SHOWS || 0),
-        clicks: Math.round(q.indicators.TOTAL_CLICKS || 0),
-        position: q.indicators.AVG_SHOW_POSITION ? Math.round(q.indicators.AVG_SHOW_POSITION * 10) / 10 : null,
-      })),
-    };
+    const dates = [];
+    const queries = (data.text_indicator_to_statistics || []).map((t) => {
+      let shows = 0, clicks = 0, weighted = 0;
+      const byDate = {};
+      t.statistics.forEach((s) => { dates.push(s.date); (byDate[s.date] = byDate[s.date] || {})[s.field] = s.value; });
+      Object.values(byDate).forEach((d) => {
+        shows += d.IMPRESSIONS || 0;
+        clicks += d.CLICKS || 0;
+        weighted += (d.POSITION || 0) * (d.IMPRESSIONS || 0);
+      });
+      return { text: t.text_indicator.value, shows: Math.round(shows), clicks: Math.round(clicks), position: shows ? Math.round((weighted / shows) * 10) / 10 : null };
+    }).filter((q) => q.shows).sort((a, b) => b.shows - a.shows);
+    dates.sort();
+    return { from: dates[0] || '', to: dates[dates.length - 1] || '', queries };
   } catch (e) {
     return { error: `Вебмастер недоступен: ${e.message}` };
   }
@@ -113,12 +129,12 @@ function yandexReport(y) {
   if (y.error) return `\n\n🔍 Яндекс: ${y.error}`;
   const q = y.queries.filter((x) => x.position);
   if (!q.length) return '\n\n🔍 Яндекс: показов в поиске за неделю пока нет';
-  const top = q.filter((x) => x.position <= 3).slice(0, 5);
-  const near = q.filter((x) => x.position > 3 && x.position <= 15).slice(0, 5);
+  const top = q.filter((x) => x.position <= 3 && x.shows >= 5 && !x.text.includes('@')).slice(0, 5);
+  const near = q.filter((x) => x.position > 3 && x.position <= 15).slice(0, 7);
   const shows = q.reduce((a, x) => a + x.shows, 0);
   const clicks = q.reduce((a, x) => a + x.clicks, 0);
   const line = (x) => `• ${x.text} — ${x.position} место, ${x.shows} показов, ${x.clicks} кликов`;
-  return `\n\n🔍 Яндекс (${y.from.slice(0, 10)} — ${y.to.slice(0, 10)}): ${shows} показов, ${clicks} кликов`
+  return `\n\n🔍 Яндекс за 2 недели (${y.from.slice(0, 10)} — ${y.to.slice(0, 10)}): ${shows} показов, ${clicks} кликов`
     + (top.length ? `\n\nВ топ-3:\n${top.map(line).join('\n')}` : '')
     + (near.length ? `\n\nПочти в топе (4–15 место) — над ними работают помощники:\n${near.map(line).join('\n')}` : '');
 }
