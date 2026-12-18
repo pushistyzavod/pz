@@ -416,6 +416,16 @@ function localBlock(p) {
 </div></section>`;
 }
 
+// Раздел от оптимизатора (bot/optimizer.js) под запросы, по которым страница на 6–20 месте
+function boostBlock(p) {
+  if (!p.boost) return '';
+  const items = (p.boost.list || []).map((li) => `<li>${esc(li)}</li>`).join('');
+  return `<section style="padding-top:0"><div class="container">
+  <h2>${esc(p.boost.h2)}</h2>
+  <div class="prose">${(p.boost.paras || []).map((t) => `<p>${esc(t)}</p>`).join('')}${items ? `<ul>${items}</ul>` : ''}</div>
+</div></section>`;
+}
+
 function renderLanding(p, all) {
 
   const schemas = [
@@ -439,6 +449,7 @@ function renderLanding(p, all) {
     + hero(p)
     + introBlock(p)
     + extraBlock(p)
+    + boostBlock(p)
     + localBlock(p)
     // lean: страницы городов и отраслей без кейсов — без самых общих блоков, чтобы основной текст был уникальным
     + (p.lean ? '' : benefitsBlock(p))

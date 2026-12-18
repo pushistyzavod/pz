@@ -70,7 +70,9 @@ async function yandexQueries() {
         clicks += d.CLICKS || 0;
         weighted += (d.POSITION || 0) * (d.IMPRESSIONS || 0);
       });
-      return { text: t.text_indicator.value, shows: Math.round(shows), clicks: Math.round(clicks), position: shows ? Math.round((weighted / shows) * 10) / 10 : null };
+      // url — страница сайта, которую Яндекс чаще всего показывает по этому запросу
+      const page = (t.popular_complementary_indicator || {}).value;
+      return { text: t.text_indicator.value, url: page || null, shows: Math.round(shows), clicks: Math.round(clicks), position: shows ? Math.round((weighted / shows) * 10) / 10 : null };
     }).filter((q) => q.shows).sort((a, b) => b.shows - a.shows);
     dates.sort();
     return { from: dates[0] || '', to: dates[dates.length - 1] || '', queries };
@@ -144,8 +146,9 @@ function doneThisWeek() {
   const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '.out', f), 'utf8')); } catch (e) { return []; } };
   const articles = read('published.json');
   const cities = read('geo.json');
-  if (!articles.length && !cities.length) return '';
-  return `\n\n✅ Сделано за неделю:${articles.map((a) => `\n• Новая статья: «${a.title}»\n  ${a.url}`).join('')}${cities.length ? `\n• Обновлены страницы городов: ${cities.map((c) => c.city).join(', ')}` : ''}`;
+  const pages = read('optimizer.json');
+  if (!articles.length && !cities.length && !pages.length) return '';
+  return `\n\n✅ Сделано за неделю:${articles.map((a) => `\n• Новая статья: «${a.title}»\n  ${a.url}`).join('')}${cities.length ? `\n• Обновлены страницы городов: ${cities.map((c) => c.city).join(', ')}` : ''}${pages.map((p) => `\n• Доработана страница под запросы «${p.queries.slice(0, 2).map((q) => q.text).join('», «')}» (сейчас ${p.queries[0].position} место)\n  ${p.url}`).join('')}`;
 }
 
 async function main() {

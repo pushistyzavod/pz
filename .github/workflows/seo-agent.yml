@@ -2,7 +2,8 @@ name: SEO agent
 
 # Автопилот продвижения, раз в неделю: разведчик замеряет позиции (Яндекс + нейросети),
 # стратег составляет план, SEO-агент пишет статью, сам выбирает обложку и публикует,
-# гео-агент обновляет 3 страницы городов. Владельцу — один отчёт в Telegram.
+# гео-агент обновляет 3 страницы городов, оптимизатор поднимает 2 страницы к топ-10.
+# Владельцу — один отчёт в Telegram.
 # Настройки (ключ Gemini, токен бота, ID владельца) — в /opt/pz-bot/.env на сервере.
 
 on:
@@ -23,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     outputs:
-      changed: ${{ steps.geo.outputs.changed || steps.publish.outputs.changed }}
-      urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }}
+      changed: ${{ steps.geo.outputs.changed || steps.optimize.outputs.changed || steps.publish.outputs.changed }}
+      urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }} ${{ steps.optimize.outputs.urls }}
     steps:
       - name: Load bot settings from server
         run: |
@@ -76,6 +77,12 @@ jobs:
         continue-on-error: true
         run: node bot/geo.js
 
+      # Оптимизатор: дописывает 2 страницы под запросы Яндекса на 6–20 месте, чтобы поднять их в топ-10
+      - name: Improve pages near top-10
+        id: optimize
+        continue-on-error: true
+        run: node bot/optimizer.js
+
       # Автопилот: агент сам выбирает лучшую обложку и публикует статью недели
       - name: Publish article
         id: publish
@@ -88,7 +95,7 @@ jobs:
         run: |
           git config user.name "pushistyzavod-bot"
           git config user.email "bot@pushistyzavod.ru"
-          git add bot/drafts bot/visibility.json bot/strategy.json generator/data/geo-boost.json generator/data/news-posts.json generator/pages-manifest.json prototype
+          git add bot/drafts bot/visibility.json bot/strategy.json generator/data/geo-boost.json generator/data/seo-boost.json generator/data/news-posts.json generator/pages-manifest.json prototype
           git diff --cached --quiet && exit 0
           git commit -m "Помощники: статья недели, замеры, план, обновление страниц городов"
           # npm install --no-save может переписать bot/package.json — иначе git не даст подтянуть main

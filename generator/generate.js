@@ -107,6 +107,16 @@ landings.forEach((p) => {
   p.faq = [...(g.faq || []), ...(p.faq || [])].slice(0, 8);
   p.lastmod = g.updated;
 });
+// Оптимизатор (bot/optimizer.js): раздел и вопросы-ответы под запросы Яндекса на 6–20 месте
+const BOOST = fs.existsSync(path.join(__dirname, 'data', 'seo-boost.json')) ? require('./data/seo-boost.json') : {};
+landings.forEach((p) => {
+  const b = BOOST[p.slug];
+  if (!b) return;
+  p.boost = b;
+  const seen = new Set();
+  p.faq = [...(b.faq || []), ...(p.faq || [])].filter((f) => !seen.has(f.q) && seen.add(f.q)).slice(0, 8);
+  if (!p.lastmod || b.updated > p.lastmod) p.lastmod = b.updated;
+});
 // Ротация отзывов и кейсов: разные страницы показывают разные подборки (анти-дубли контента)
 landings.forEach((p, i) => {
   if (!p.reviewOffset) p.reviewOffset = i % 5;

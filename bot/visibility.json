@@ -666,6 +666,3511 @@
         ]
       }
     ],
-    "yandex": null
+    "yandex": {
+      "from": "2026-11-30",
+      "to": "2026-12-13",
+      "queries": [
+        {
+          "text": "мягкие игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 126,
+          "clicks": 2,
+          "position": 10.3
+        },
+        {
+          "text": "мягкие игрушки с логотипом на заказ",
+          "url": "/",
+          "shows": 111,
+          "clicks": 0,
+          "position": 7.5
+        },
+        {
+          "text": "игрушки с логотипом на заказ",
+          "url": "/soft-toys/",
+          "shows": 85,
+          "clicks": 0,
+          "position": 6.4
+        },
+        {
+          "text": "плюшевые игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 83,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "сделать игрушку на заказ по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 78,
+          "clicks": 2,
+          "position": 8.9
+        },
+        {
+          "text": "игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 74,
+          "clicks": 0,
+          "position": 11.5
+        },
+        {
+          "text": "изготовление мягких игрушек на заказ",
+          "url": "/",
+          "shows": 73,
+          "clicks": 1,
+          "position": 10.3
+        },
+        {
+          "text": "игрушки на заказ по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 70,
+          "clicks": 2,
+          "position": 9.8
+        },
+        {
+          "text": "изготовление игрушек на заказ из пластика",
+          "url": "/plastic-igrushki/",
+          "shows": 66,
+          "clicks": 0,
+          "position": 3.9
+        },
+        {
+          "text": "производство мягких игрушек",
+          "url": "/proizvodstvo-igrushek/",
+          "shows": 66,
+          "clicks": 0,
+          "position": 6.6
+        },
+        {
+          "text": "изготовление плюшевых игрушек на заказ",
+          "url": "/soft-toys/",
+          "shows": 62,
+          "clicks": 0,
+          "position": 9.4
+        },
+        {
+          "text": "мягкая игрушка на заказ по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 62,
+          "clicks": 2,
+          "position": 10.8
+        },
+        {
+          "text": "игрушка на заказ по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 59,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "мягкая игрушка под заказ",
+          "url": "/",
+          "shows": 58,
+          "clicks": 0,
+          "position": 8.8
+        },
+        {
+          "text": "фабрика мягких игрушек",
+          "url": "/",
+          "shows": 56,
+          "clicks": 0,
+          "position": 8.6
+        },
+        {
+          "text": "игрушки мягкие с логотипом компании купить",
+          "url": "/",
+          "shows": 53,
+          "clicks": 0,
+          "position": 27.5
+        },
+        {
+          "text": "пошив игрушек на заказ по образцу",
+          "url": "/",
+          "shows": 52,
+          "clicks": 0,
+          "position": 12.9
+        },
+        {
+          "text": "пошив мягких игрушек на заказ оптом",
+          "url": "/poshiv-igrushek/",
+          "shows": 50,
+          "clicks": 0,
+          "position": 10.1
+        },
+        {
+          "text": "заказать игрушку на заказ по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 49,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "мягкая игрушка на заказ по индивидуальному дизайну",
+          "url": "/",
+          "shows": 49,
+          "clicks": 0,
+          "position": 10.4
+        },
+        {
+          "text": "изготовление игрушек на заказ",
+          "url": "/",
+          "shows": 48,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "джибитсы на заказ",
+          "url": "/dzhibitsy/",
+          "shows": 47,
+          "clicks": 0,
+          "position": 12.1
+        },
+        {
+          "text": "брендированные игрушки",
+          "url": "/soft-toys/",
+          "shows": 46,
+          "clicks": 0,
+          "position": 7.9
+        },
+        {
+          "text": "мягкая игрушка с логотипом",
+          "url": "/soft-toys/",
+          "shows": 42,
+          "clicks": 0,
+          "position": 8.6
+        },
+        {
+          "text": "мягкая игрушка на заказ",
+          "url": "/soft-toys/",
+          "shows": 40,
+          "clicks": 0,
+          "position": 10.2
+        },
+        {
+          "text": "фигурки из пластика на заказ",
+          "url": "/pvc-figures/",
+          "shows": 40,
+          "clicks": 0,
+          "position": 5.9
+        },
+        {
+          "text": "магниты из пвх с логотипом",
+          "url": "/magnity-pvc/",
+          "shows": 40,
+          "clicks": 0,
+          "position": 8.7
+        },
+        {
+          "text": "пластиковые игрушки на заказ",
+          "url": "/plastic-igrushki/",
+          "shows": 39,
+          "clicks": 0,
+          "position": 5.5
+        },
+        {
+          "text": "пластиковые фигурки на заказ",
+          "url": "/pvc-figures/",
+          "shows": 38,
+          "clicks": 0,
+          "position": 5.4
+        },
+        {
+          "text": "игрушки на заказ в казани",
+          "url": "/igrushki-kazan/",
+          "shows": 37,
+          "clicks": 1,
+          "position": 5.5
+        },
+        {
+          "text": "пошив плюшевых игрушек на заказ",
+          "url": "/soft-toys/",
+          "shows": 37,
+          "clicks": 0,
+          "position": 16.7
+        },
+        {
+          "text": "мягкие игрушки на заказ по фотографии",
+          "url": "/igrushki-po-foto/",
+          "shows": 36,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "плюшевые игрушки на заказ москва",
+          "url": "/soft-toys/",
+          "shows": 35,
+          "clicks": 0,
+          "position": 11.9
+        },
+        {
+          "text": "игрушки по фото на заказ",
+          "url": "/igrushki-po-foto/",
+          "shows": 34,
+          "clicks": 0,
+          "position": 10.4
+        },
+        {
+          "text": "изготовление фигурок из пластика на заказ",
+          "url": "/pvc-figures/",
+          "shows": 34,
+          "clicks": 0,
+          "position": 6.1
+        },
+        {
+          "text": "игрушки на заказ питер",
+          "url": "/igrushki-spb/",
+          "shows": 34,
+          "clicks": 0,
+          "position": 12.5
+        },
+        {
+          "text": "плюшевая игрушка на заказ",
+          "url": "/soft-toys/",
+          "shows": 34,
+          "clicks": 0,
+          "position": 10.8
+        },
+        {
+          "text": "фигуры из пластика на заказ",
+          "url": "/pvc-figures/",
+          "shows": 33,
+          "clicks": 0,
+          "position": 7.1
+        },
+        {
+          "text": "заказать мягкую игрушку на заказ",
+          "url": "/",
+          "shows": 33,
+          "clicks": 0,
+          "position": 11.4
+        },
+        {
+          "text": "изделия из пвх на заказ",
+          "url": "/pvc-figures/",
+          "shows": 33,
+          "clicks": 0,
+          "position": 7.7
+        },
+        {
+          "text": "производство пластиковых игрушек",
+          "url": "/plastic-igrushki/",
+          "shows": 32,
+          "clicks": 0,
+          "position": 6.7
+        },
+        {
+          "text": "игрушки на заказ из пластика",
+          "url": "/pvc-figures/",
+          "shows": 32,
+          "clicks": 0,
+          "position": 4.6
+        },
+        {
+          "text": "производство фигурок из пластика",
+          "url": "/pvc-figures/",
+          "shows": 32,
+          "clicks": 0,
+          "position": 5.3
+        },
+        {
+          "text": "мягкие игрушки на заказ в питере",
+          "url": "/igrushki-spb/",
+          "shows": 32,
+          "clicks": 0,
+          "position": 11.9
+        },
+        {
+          "text": "плюшевые игрушки на заказ мск",
+          "url": "/soft-toys/",
+          "shows": 32,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "игрушки с логотипом",
+          "url": "/soft-toys/",
+          "shows": 31,
+          "clicks": 0,
+          "position": 9.6
+        },
+        {
+          "text": "мягкие брелки на заказ",
+          "url": "/plyushevye-brelki/",
+          "shows": 30,
+          "clicks": 0,
+          "position": 4.8
+        },
+        {
+          "text": "мягкие игрушки на заказ в екатеринбурге",
+          "url": "/igrushki-ekb/",
+          "shows": 30,
+          "clicks": 0,
+          "position": 8.9
+        },
+        {
+          "text": "мягкие игрушки на заказ екб",
+          "url": "/igrushki-ekb/",
+          "shows": 30,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "корпоративные сувениры из пвх",
+          "url": "/figurki-s-logotipom/",
+          "shows": 30,
+          "clicks": 0,
+          "position": 11.3
+        },
+        {
+          "text": "мягкие игрушки на заказ екатеринбург",
+          "url": "/igrushki-ekb/",
+          "shows": 29,
+          "clicks": 0,
+          "position": 9.4
+        },
+        {
+          "text": "игрушки на заказ в екатеринбурге",
+          "url": "/igrushki-ekb/",
+          "shows": 29,
+          "clicks": 0,
+          "position": 8.5
+        },
+        {
+          "text": "игрушки на заказ в питере",
+          "url": "/igrushki-spb/",
+          "shows": 29,
+          "clicks": 0,
+          "position": 13.2
+        },
+        {
+          "text": "изготовление пластиковых игрушек",
+          "url": "/plastic-igrushki/",
+          "shows": 29,
+          "clicks": 0,
+          "position": 7.3
+        },
+        {
+          "text": "изготовление игрушек под заказ",
+          "url": "/",
+          "shows": 29,
+          "clicks": 0,
+          "position": 10.6
+        },
+        {
+          "text": "игрушки на заказ екатеринбург",
+          "url": "/igrushki-ekb/",
+          "shows": 28,
+          "clicks": 0,
+          "position": 7.8
+        },
+        {
+          "text": "игрушки на заказ по фотографии",
+          "url": "/igrushki-po-foto/",
+          "shows": 28,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "мягкие игрушки на заказ казань",
+          "url": "/igrushki-kazan/",
+          "shows": 28,
+          "clicks": 0,
+          "position": 5.3
+        },
+        {
+          "text": "игрушки на заказ екб",
+          "url": "/igrushki-ekb/",
+          "shows": 28,
+          "clicks": 0,
+          "position": 8.9
+        },
+        {
+          "text": "мягкие игрушки на заказ новосибирск",
+          "url": "/igrushki-novosibirsk/",
+          "shows": 28,
+          "clicks": 0,
+          "position": 9.9
+        },
+        {
+          "text": "мягкие игрушки на заказ оптом",
+          "url": "/",
+          "shows": 28,
+          "clicks": 0,
+          "position": 9.6
+        },
+        {
+          "text": "большие игрушки на заказ",
+          "url": "/",
+          "shows": 27,
+          "clicks": 0,
+          "position": 10.9
+        },
+        {
+          "text": "игрушки под заказ",
+          "url": "/",
+          "shows": 27,
+          "clicks": 0,
+          "position": 10.3
+        },
+        {
+          "text": "мягкие игрушки на заказ питер",
+          "url": "/igrushki-spb/",
+          "shows": 27,
+          "clicks": 0,
+          "position": 12.9
+        },
+        {
+          "text": "мягкая игрушка с логотипом на заказ",
+          "url": "/soft-toys/",
+          "shows": 26,
+          "clicks": 0,
+          "position": 7.3
+        },
+        {
+          "text": "игрушка на заказ",
+          "url": "/soft-toys/",
+          "shows": 26,
+          "clicks": 0,
+          "position": 11.3
+        },
+        {
+          "text": "заказать плюшевую игрушку на заказ",
+          "url": "/soft-toys/",
+          "shows": 26,
+          "clicks": 0,
+          "position": 11.2
+        },
+        {
+          "text": "мягкие игрушки на заказ в казани",
+          "url": "/igrushki-kazan/",
+          "shows": 26,
+          "clicks": 0,
+          "position": 3.8
+        },
+        {
+          "text": "игрушки на заказ пластик",
+          "url": "/plastic-igrushki/",
+          "shows": 26,
+          "clicks": 0,
+          "position": 2.2
+        },
+        {
+          "text": "мягкие игрушки на заказ мск",
+          "url": "/",
+          "shows": 25,
+          "clicks": 0,
+          "position": 10.7
+        },
+        {
+          "text": "сделать игрушку по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 24,
+          "clicks": 0,
+          "position": 6.5
+        },
+        {
+          "text": "делаем игрушки на заказ",
+          "url": "/",
+          "shows": 23,
+          "clicks": 0,
+          "position": 12.9
+        },
+        {
+          "text": "услуги индивидуальных предпринимателей по пошиву игрушек",
+          "url": "/",
+          "shows": 23,
+          "clicks": 0,
+          "position": 14.2
+        },
+        {
+          "text": "брендирование мягких игрушек",
+          "url": "/",
+          "shows": 23,
+          "clicks": 0,
+          "position": 8.3
+        },
+        {
+          "text": "игрушки на заказ мягкие",
+          "url": "/soft-toys/",
+          "shows": 22,
+          "clicks": 0,
+          "position": 10.2
+        },
+        {
+          "text": "пошив мягких игрушек на заказ",
+          "url": "/soft-toys/",
+          "shows": 22,
+          "clicks": 0,
+          "position": 19.3
+        },
+        {
+          "text": "изготовление фигур из пластика",
+          "url": "/pvc-figures/",
+          "shows": 21,
+          "clicks": 0,
+          "position": 9.2
+        },
+        {
+          "text": "мягкие игрушки на заказ москва",
+          "url": "/soft-toys/",
+          "shows": 21,
+          "clicks": 0,
+          "position": 14.2
+        },
+        {
+          "text": "шьем игрушки на заказ",
+          "url": "/",
+          "shows": 20,
+          "clicks": 0,
+          "position": 17
+        },
+        {
+          "text": "изготовление сувениров из пвх",
+          "url": "/pvc-figures/",
+          "shows": 20,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "маскот на заказ",
+          "url": "/mascots/",
+          "shows": 20,
+          "clicks": 0,
+          "position": 6.2
+        },
+        {
+          "text": "пошив игрушек на заказ",
+          "url": "/soft-toys/",
+          "shows": 20,
+          "clicks": 1,
+          "position": 18.2
+        },
+        {
+          "text": "индивидуальный пошив мягких игрушек",
+          "url": "/soft-toys/",
+          "shows": 19,
+          "clicks": 0,
+          "position": 15.8
+        },
+        {
+          "text": "игрушки на заказ казань",
+          "url": "/igrushki-kazan/",
+          "shows": 19,
+          "clicks": 0,
+          "position": 6.1
+        },
+        {
+          "text": "заказать игрушку на заказ",
+          "url": "/",
+          "shows": 18,
+          "clicks": 0,
+          "position": 13.3
+        },
+        {
+          "text": "печать на плюше",
+          "url": "/pechat-na-igrushkah/",
+          "shows": 18,
+          "clicks": 0,
+          "position": 5.4
+        },
+        {
+          "text": "брендированная мягкая игрушка",
+          "url": "/soft-toys/",
+          "shows": 17,
+          "clicks": 0,
+          "position": 6.6
+        },
+        {
+          "text": "брендирование игрушек на заказ",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 17,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "услуги по пошиву мягких игрушек",
+          "url": "/",
+          "shows": 16,
+          "clicks": 0,
+          "position": 18.3
+        },
+        {
+          "text": "пошив игрушек на заказ индивидуально",
+          "url": "/soft-toys/",
+          "shows": 12,
+          "clicks": 0,
+          "position": 18.1
+        },
+        {
+          "text": "московская фабрика мягкой игрушки",
+          "url": "/",
+          "shows": 12,
+          "clicks": 3,
+          "position": 10.1
+        },
+        {
+          "text": "шитье игрушек на заказ по фото",
+          "url": "/soft-toys/",
+          "shows": 12,
+          "clicks": 0,
+          "position": 13.7
+        },
+        {
+          "text": "игрушки на заказ москва",
+          "url": "/soft-toys/",
+          "shows": 11,
+          "clicks": 0,
+          "position": 14.1
+        },
+        {
+          "text": "сшить игрушку на заказ",
+          "url": "/soft-toys/",
+          "shows": 11,
+          "clicks": 0,
+          "position": 18.1
+        },
+        {
+          "text": "брелоки из пвх на заказ",
+          "url": "/pvc-brelki/",
+          "shows": 11,
+          "clicks": 0,
+          "position": 12.4
+        },
+        {
+          "text": "игрушка по фото питомца на заказ",
+          "url": "/igrushki-po-foto/",
+          "shows": 11,
+          "clicks": 0,
+          "position": 10.8
+        },
+        {
+          "text": "изготовление фигурок из пластика",
+          "url": "/pvc-figures/",
+          "shows": 11,
+          "clicks": 0,
+          "position": 7.2
+        },
+        {
+          "text": "игрушки на заказ мягкие по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 10,
+          "clicks": 0,
+          "position": 10.3
+        },
+        {
+          "text": "джиббитсы на заказ",
+          "url": "/dzhibitsy/",
+          "shows": 10,
+          "clicks": 1,
+          "position": 11.9
+        },
+        {
+          "text": "купить игрушки на заказ",
+          "url": "/",
+          "shows": 9,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "производство мягких игрушек на заказ оптом",
+          "url": "/",
+          "shows": 9,
+          "clicks": 0,
+          "position": 6.1
+        },
+        {
+          "text": "компании по изготовлению фигурок логотипы",
+          "url": "/figurki-s-logotipom/",
+          "shows": 9,
+          "clicks": 0,
+          "position": 9.6
+        },
+        {
+          "text": "пошив игрушек на заказ цена",
+          "url": "/soft-toys/",
+          "shows": 9,
+          "clicks": 0,
+          "position": 13.3
+        },
+        {
+          "text": "пошив мягких игрушек цена",
+          "url": "/soft-toys/",
+          "shows": 9,
+          "clicks": 0,
+          "position": 14.6
+        },
+        {
+          "text": "игрушки на заказ в новосибирске",
+          "url": "/igrushki-novosibirsk/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 10.2
+        },
+        {
+          "text": "эскиз изделия из пластмассы",
+          "url": "/pvc-figures/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "джибитсы под заказ",
+          "url": "/pvc-figures/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 14.4
+        },
+        {
+          "text": "игрушки на заказ мск",
+          "url": "/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 10.1
+        },
+        {
+          "text": "игрушки по фото животного на заказ",
+          "url": "/igrushki-po-foto/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 11.3
+        },
+        {
+          "text": "производство джибитсов на заказ",
+          "url": "/pvc-figures/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 13.1
+        },
+        {
+          "text": "брелоки из пвх с логотипом",
+          "url": "/pvc-brelki/",
+          "shows": 8,
+          "clicks": 0,
+          "position": 10.1
+        },
+        {
+          "text": "плюшевые игрушки под заказ",
+          "url": "/soft-toys/",
+          "shows": 7,
+          "clicks": 0,
+          "position": 11.6
+        },
+        {
+          "text": "игрушка кошка на заказ",
+          "url": "/",
+          "shows": 7,
+          "clicks": 0,
+          "position": 15.4
+        },
+        {
+          "text": "мягкая игрушка на заказ по фото животного",
+          "url": "/igrushki-po-foto/",
+          "shows": 6,
+          "clicks": 0,
+          "position": 10.8
+        },
+        {
+          "text": "сделать мягкую игрушку на заказ",
+          "url": "/",
+          "shows": 6,
+          "clicks": 0,
+          "position": 13.8
+        },
+        {
+          "text": "info@pushistyzavod.ru",
+          "url": "/",
+          "shows": 6,
+          "clicks": 0,
+          "position": 2.5
+        },
+        {
+          "text": "брелоки пвх",
+          "url": "/pvc-brelki/",
+          "shows": 6,
+          "clicks": 0,
+          "position": 46
+        },
+        {
+          "text": "изготовление пластиковых фигурок",
+          "url": "/pvc-figures/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 4.6
+        },
+        {
+          "text": "маскот изготовление",
+          "url": "/rostovye-maskoty/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 8.4
+        },
+        {
+          "text": "мягкий брелок на заказ",
+          "url": "/plyushevye-brelki/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 4.6
+        },
+        {
+          "text": "нанесение логотипа на мягкую игрушку",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 8.8
+        },
+        {
+          "text": "фигурки на заказ из пластика",
+          "url": "/pvc-figures/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 3.4
+        },
+        {
+          "text": "аренда мягких игрушек",
+          "url": "/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 17.2
+        },
+        {
+          "text": "бирка на игрушке",
+          "url": "/nashivki-birki/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 11.8
+        },
+        {
+          "text": "город уфа мягкие игрушки оптом",
+          "url": "/igrushki-ufa/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 35.2
+        },
+        {
+          "text": "джиббитсы на заказ с логотипом",
+          "url": "/dzhibitsy/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 24.2
+        },
+        {
+          "text": "джибитсы на заказ с логотипом",
+          "url": "/dzhibitsy/",
+          "shows": 5,
+          "clicks": 0,
+          "position": 26
+        },
+        {
+          "text": "маскоты на заказ",
+          "url": "/rostovye-maskoty/",
+          "shows": 4,
+          "clicks": 1,
+          "position": 6.8
+        },
+        {
+          "text": "пвх изделия на заказ",
+          "url": "/pvc-figures/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 6.3
+        },
+        {
+          "text": "товары которые делаются на заказ",
+          "url": "/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 11.8
+        },
+        {
+          "text": "большие мягкие игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 9.3
+        },
+        {
+          "text": "брелки из пвх на заказ",
+          "url": "/pvc-brelki/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 25
+        },
+        {
+          "text": "брелки из пвх на заказ с логотипом",
+          "url": "/pvc-brelki/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 28.8
+        },
+        {
+          "text": "брелок плюшевый",
+          "url": "/plyushevye-brelki/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 40
+        },
+        {
+          "text": "дизайнеродежды игрушки",
+          "url": "/",
+          "shows": 4,
+          "clicks": 0,
+          "position": 7.8
+        },
+        {
+          "text": "плюш чей маскот",
+          "url": "/mascots/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "плюшевые брелки",
+          "url": "/plyushevye-brelki/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 33.3
+        },
+        {
+          "text": "игрушки на заказ мягкие ручной работы",
+          "url": "/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 20
+        },
+        {
+          "text": "игрушки на заказ по рисунку",
+          "url": "/soft-toys/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 9.7
+        },
+        {
+          "text": "мягкие игрушки на заказ в красноярске",
+          "url": "/igrushki-krasnoyarsk/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 5.7
+        },
+        {
+          "text": "пошив мягких игрушек оптом",
+          "url": "/soft-toys/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 10.3
+        },
+        {
+          "text": "производство игрушек самара",
+          "url": "/igrushki-samara/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 5.7
+        },
+        {
+          "text": "производство фигурок из пвх",
+          "url": "/pvc-figures/",
+          "shows": 3,
+          "clicks": 2,
+          "position": 2.7
+        },
+        {
+          "text": "ростовые куклы 10skazok",
+          "url": "/rostovye-maskoty/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 9.7
+        },
+        {
+          "text": "фабрика игрушек в симферополе",
+          "url": "/igrushki-simferopol/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 5.7
+        },
+        {
+          "text": ": pushistyzavod.ru",
+          "url": "/",
+          "shows": 3,
+          "clicks": 1,
+          "position": 2.6
+        },
+        {
+          "text": "большая игрушка по эскизу",
+          "url": "/soft-toys/",
+          "shows": 3,
+          "clicks": 1,
+          "position": 8
+        },
+        {
+          "text": "брендированные мягкие игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 3,
+          "clicks": 1,
+          "position": 4.7
+        },
+        {
+          "text": "где в московской области изготовление мягких игрушек завод",
+          "url": "/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 11.3
+        },
+        {
+          "text": "детские игрушки с логотипом",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 12.3
+        },
+        {
+          "text": "джибитсы на заказ с логотипом москва",
+          "url": "/dzhibitsy/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 25
+        },
+        {
+          "text": "джибитсы с логотипом",
+          "url": "/dzhibitsy/",
+          "shows": 3,
+          "clicks": 0,
+          "position": 24
+        },
+        {
+          "text": "вышивка на мягкой игрушке саранск",
+          "url": "/igrushki-saransk/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "завод игрушек в уфе",
+          "url": "/igrushki-ufa/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "игрушка с 4 ракурсов",
+          "url": "/igrushki-po-foto/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11.5
+        },
+        {
+          "text": "игрушки на заказ тверь",
+          "url": "/igrushki-tver/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 5.5
+        },
+        {
+          "text": "киров производство мягкой игрушки",
+          "url": "/igrushki-kirov/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "красивый маскот в синей форме как мягкая игрушка для хоккейной команды лидер",
+          "url": "/dlya-sportivnyh-komand/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8.5
+        },
+        {
+          "text": "мягкие игрушки на заказ махачкала",
+          "url": "/igrushki-mahachkala/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 3.5
+        },
+        {
+          "text": "мягко пластиковая киска",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "пвх брелки",
+          "url": "/pvc-brelki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 41
+        },
+        {
+          "text": "производитель игрушек в спб",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 33
+        },
+        {
+          "text": "российские маскоты",
+          "url": "/mascots/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 40.5
+        },
+        {
+          "text": "заказать ростовые куклы 10skazok",
+          "url": "/rostovye-maskoty/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "значки пвх на заказ",
+          "url": "/pvc-znachki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9.5
+        },
+        {
+          "text": "игрушка маскот",
+          "url": "/soft-toys/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9.5
+        },
+        {
+          "text": "игрушки под заказ мягкие",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "изготовить игрушку по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "изготовление изделий из из пластики фигуры",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 5.5
+        },
+        {
+          "text": "изготовление пластиковых фигурок на заказ",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 4.5
+        },
+        {
+          "text": "контрактное производство детских игрушек",
+          "url": "/kontraktnoe-proizvodstvo/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 4.5
+        },
+        {
+          "text": "конфетница с логотипом",
+          "url": "/konfetnitsy/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11.5
+        },
+        {
+          "text": "костюм маскота",
+          "url": "/rostovye-maskoty/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 22.5
+        },
+        {
+          "text": "литье фигурок из пластика avl-plast",
+          "url": "/plastic-figurki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 7.5
+        },
+        {
+          "text": "маскот для детского сада",
+          "url": "/dlya-detskih-centrov/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "маскот игрушка на заказ",
+          "url": "/mascots/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 6.5
+        },
+        {
+          "text": "пвх значки на заказ",
+          "url": "/pvc-znachki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "плюш на заказ",
+          "url": "/soft-toys/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "покажи пушистый пластик",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "ростовая кукла маскот",
+          "url": "/rostovye-maskoty/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "фигурки из пластика на заказ москва",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "?. где в нижегородской области шьют мягкие игрушки?",
+          "url": "/igrushki-nn/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "igrushek.com",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8.5
+        },
+        {
+          "text": "pvc plastic model",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 10.5
+        },
+        {
+          "text": "pvc игрушки",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 1,
+          "position": 8
+        },
+        {
+          "text": "reg des №918376 пластик муравьед",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "vthx lkz ctnb cei",
+          "url": "/dlya-delivery/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "арианка",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "ателье игрушек на заказ",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11.5
+        },
+        {
+          "text": "бизнес производство игрушек липецк",
+          "url": "/igrushki-lipetsk/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 3.5
+        },
+        {
+          "text": "бирка игрушка ручной работы",
+          "url": "/nashivki-birki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 22.5
+        },
+        {
+          "text": "брелки игрушки плюш на заказ екб",
+          "url": "/soft-toys/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "брелки мягкие персонаж на заказ",
+          "url": "/plyushevye-brelki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11.5
+        },
+        {
+          "text": "брелок из пластика на заказ",
+          "url": "/pvc-figures/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 11.5
+        },
+        {
+          "text": "брелок мягкая игрушка на заказ",
+          "url": "/plyushevye-brelki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "брелок резиновый с логотипом на заказ",
+          "url": "/pvc-brelki/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 25
+        },
+        {
+          "text": "брендирование игрушек на заказ illan-gifts.ru",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "брендирование мягких игрушек на заказ 2027",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 7.5
+        },
+        {
+          "text": "брендированные мягкие игрушки",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 16.5
+        },
+        {
+          "text": "в нижнем место где создают игрушки мягкие",
+          "url": "/igrushki-nn/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 7.5
+        },
+        {
+          "text": "вид продукции ис мягкие игрушки",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8.5
+        },
+        {
+          "text": "вологда пошив игрушек",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "вязаные кофты для игрушек кто делает в россии",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 23
+        },
+        {
+          "text": "где есть фабрика которая делает игрушки можешь свою игрушку сделать",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9.5
+        },
+        {
+          "text": "где заказать производство игрушек",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 3.5
+        },
+        {
+          "text": "где и как можно выпустить игрушку по собственным эскизам",
+          "url": "/igrushki-na-zakaz/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 3.5
+        },
+        {
+          "text": "где сшить маскота",
+          "url": "/mascots/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9.5
+        },
+        {
+          "text": "детские игрушки под заказ",
+          "url": "/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "джибитсы для кроксов на заказ",
+          "url": "/dzhibitsy/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "доставка партий игрушек",
+          "url": "/soft-toys/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "екатеринбург мягкие игрушки на заказ",
+          "url": "/igrushki-ekb/",
+          "shows": 2,
+          "clicks": 0,
+          "position": 8.5
+        },
+        {
+          "text": "pvc toys",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "брендированный подарок на нг тираж 1",
+          "url": "/novogodnie-podarki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "где в омске можно изготовить мягкую игрушку",
+          "url": "/igrushki-omsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "где заказать создание брелков плюшей?",
+          "url": "/plyushevye-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "где могут сшить игрушку по заказу в кирове",
+          "url": "/igrushki-kirov/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "где можно сделать под заказ и по какой в какой мастерской плюшевую игрушку влада морока?",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "голова маскота производство премиального качества",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "джибитсы на заказ для кроксов",
+          "url": "/dzhibitsy/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "джибитсы производство",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "джибитсы с логотипом производители в россии",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "дизайн фабрики игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "доставка мягких игрушек воронеж",
+          "url": "/igrushki-voronezh/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 47
+        },
+        {
+          "text": "завод по изготовлению пластиковых игрушек кострома",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "завод по производству мягкая игрушка",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "заказать fmcg промо",
+          "url": "/dlya-fmcg/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "заказы на производство пластиковых игрушек оптом",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "игрушечный эскиз в синем цвете маскот космонавт для ивантеевской хоккейной команды лидер",
+          "url": "/dlya-sportivnyh-komand/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "игрушка коза с заправки лукойл",
+          "url": "/dlya-azs/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "игрушка мягкая на заказ по фото",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 22
+        },
+        {
+          "text": "игрушка на заказ с ростом и весом малыша",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 44
+        },
+        {
+          "text": "игрушка рюкзак на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "игрушка символ предприятия",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "игрушки домашних животных на заказ",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 15
+        },
+        {
+          "text": "игрушки на заказ вк",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "игрушки на заказ якутск",
+          "url": "/igrushki-yakutsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "игрушки на фотографии",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "изготовитель ип фомина е н город владимир гост 35 0 9 9 - 2024 игрушка мягко",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "изготовить джибитсы",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "изготовление джибитсов на заказ",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "изготовление игрушек по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "изготовление сувениров и новогодних игрушек небольшими партиями, где заказать",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "какие игрушки много покупают на азс",
+          "url": "/dlya-azs/",
+          "shows": 1,
+          "clicks": 2,
+          "position": 4
+        },
+        {
+          "text": "капибару с каких годов выпускают игрушка",
+          "url": "/igrushka-kapibara/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 16
+        },
+        {
+          "text": "кемеровский полимерный завод лиса игрушка",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "компании по созданию чехлов с игрушками",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "компания по производству игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 17
+        },
+        {
+          "text": "конфетницы с логотипом",
+          "url": "/konfetnitsy/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "корпоративные мягкие игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "котик крепыш",
+          "url": "/works/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 1
+        },
+        {
+          "text": "логотипы фабрик игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 19
+        },
+        {
+          "text": "лучший производитель мягких игрушек фабрики россии",
+          "url": "/news/luchshie-proizvoditeli-myagkih-igrushek-dlya-biznesa/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "макет из пвх пластика",
+          "url": "/plastic-figurki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "маскот в ростовой фигуре доставляет от бренда доставка продукта",
+          "url": "/rostovye-maskoty/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "маскот для детской поликлиники",
+          "url": "/dlya-mediciny/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "маскот игрушки",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 15
+        },
+        {
+          "text": "маскот у пятёрочки есть или нет",
+          "url": "/news/maskot-dlya-brenda/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "маскоты банков рф",
+          "url": "/dlya-bankov/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "маскоты производство",
+          "url": "/rostovye-maskoty/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "мастер ручной работы из пвх сувениров",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "мерч фестиваля",
+          "url": "/dlya-festivaley/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 18
+        },
+        {
+          "text": "мерчи для фестов",
+          "url": "/dlya-festivaley/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "мягкая игрушка на заказ пермь",
+          "url": "/igrushki-perm/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "мягкая игрушка с логотипом ниссан",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "мягкие игрушки бобра с нанесением логотипа",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "мягкие игрушки бобра с нанесением логотипа хакасия",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "мягкие игрушки на заказ воронеж",
+          "url": "/igrushki-voronezh/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "мягкие игрушки на заправке",
+          "url": "/dlya-azs/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "мягкие игрушки по своему дизайну",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "надпись игрушки",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 32
+        },
+        {
+          "text": "пвх брелок на заказ",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 16
+        },
+        {
+          "text": "пвх для джибитсов самому",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "печать игрушек мягких на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "печать на мягких игрушках",
+          "url": "/pechat-na-igrushkah/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "пластиковая фигурка на заказ",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "плюшевая игрушка в виде человека на заказ",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "плюшевая игрушка золомакс",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "плюшевая маска маскот для путешествий",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "плюшевые игрушки на заказ в виде человека",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "плюшевые игрушки на заказ в контакте",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "подарки на фестиваль",
+          "url": "/dlya-festivaley/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "пошив игрушек севастополь",
+          "url": "/igrushki-sevastopol/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "пошив мягких игрушек на заказ новосибирск",
+          "url": "/igrushki-novosibirsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "прайс на мягкую игрушку большая под ключ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "производство 3d сувениров из пвх",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "производство детских игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 48
+        },
+        {
+          "text": "производство маскота для помещений",
+          "url": "/rostovye-maskoty/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "производство маскотов для помещений",
+          "url": "/rostovye-maskoty/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "производство мини игрушек москва купить",
+          "url": "/malenkiye-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 30
+        },
+        {
+          "text": "производство пластиковых фигурок",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "пушистая компания волгоград",
+          "url": "/igrushki-volgograd/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "пушистый набережные челны",
+          "url": "/igrushki-chelny/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "пушистый помощник официальный сайт",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "ростовая кукла маскот только голова",
+          "url": "/rostovye-maskoty/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "саранск игрушки под заказ",
+          "url": "/igrushki-saransk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "сделать фигурки из пластика",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "сильный маскот в синей форме как мягкая игрушка для хоккейной команды лидер",
+          "url": "/dlya-sportivnyh-komand/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "статуэтки на заказ из пластика",
+          "url": "/plastic-figurki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "сувенир коза на заправке лукойл",
+          "url": "/dlya-azs/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 18
+        },
+        {
+          "text": "сшить игрушку на заказ брянск",
+          "url": "/igrushki-bryansk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "сшить мягкую игрушку на заказ чебоксары",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "фабрики игрушек в россии",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 42
+        },
+        {
+          "text": "художники на тапочки, игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "чеснок игрушка из pvx",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "эскиз фигуры изделия из пластмассы",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "&team маскоты плюши",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "+7 (495)971-30-0 гуд - производство мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 5
+        },
+        {
+          "text": "+7 (495)971-30-03 производство мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "- хипперы — игрушки из пвх для крепления на край кружки",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "1 фабрика мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "19. наталья черногубова — собственное производство изделий из питон № +79962283594",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "3 д фигура из пвх",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "3d брелок пвх на заказ",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 5
+        },
+        {
+          "text": "3д фигурка пвх на заказ",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 6
+        },
+        {
+          "text": "3д фигурки подвесы производство в челябинске",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "abrasoft производство фили.фигурки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "abs пластик детские игрушки",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 21
+        },
+        {
+          "text": "abs пластик игрушки",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "bearcud производитель игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "bearcud производитель игрушек контакты",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "bpujnjdktybt abueh bp gd[",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "carnival mascot",
+          "url": "/rostovye-maskoty/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 35
+        },
+        {
+          "text": "chita компания игрушек",
+          "url": "/igrushki-chita/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "ckjvfyfz vzurfz buheirf d cfifnfyz",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "custom plush",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 15
+        },
+        {
+          "text": "custom soft toy",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 1
+        },
+        {
+          "text": "designing soft toys",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "https://vk com/igrushki_lipetsk",
+          "url": "/igrushki-lipetsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "icf пвх игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "irbis маскот",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "kiwico",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 19
+        },
+        {
+          "text": "mascot delivery agency",
+          "url": "/dlya-delivery/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "mascot roстовая кукла concept, mascot plush toy, mascot mug design, mascot sticker pack",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "mascot winter оаскее",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 18
+        },
+        {
+          "text": "plastic toys",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 22
+        },
+        {
+          "text": "pushistyzavod.ru",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 1
+        },
+        {
+          "text": "pvc figure купить",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "pvc фигурка",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "pvc фигурка корпоративная",
+          "url": "/figurki-s-logotipom/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "vivienne фабрика мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 1
+        },
+        {
+          "text": "«лого сувениры»",
+          "url": "/plastic-suveniry/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "«пушистый завод» игрушки барашки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 1
+        },
+        {
+          "text": "а мы закажем на производство",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "авангард изготовление фигурок",
+          "url": "/works/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "авито производство игрушек липецк",
+          "url": "/igrushki-lipetsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "авторские мягкие игрушки на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 27
+        },
+        {
+          "text": "азс статуэтка",
+          "url": "/dlya-azs/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "аксессуар по фото любимой игрушки",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 21
+        },
+        {
+          "text": "актуальность создания плюшевого маскота музыкальной группы",
+          "url": "/news/maskot-dlya-brenda/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "акция буковки игрушки из пластика из твердого пластика",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "александр шьет игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "анастасия фигурки животных на заказ cherry",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "андрей данилов мягкие игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "анохина мир мягкой игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "арендовать фабрику плюшевых игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 1
+        },
+        {
+          "text": "арсам производство мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "ателье игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "ателье игрушек воронеж",
+          "url": "/igrushki-voronezh/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "ателье мягкой игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "ателье по пошиву игрушек в липецке",
+          "url": "/igrushki-lipetsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "бабутаев арсен казань изделия из пластика",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "бегущая игрушка мягкая на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "белгород кампания япи завод мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "биг зит игрушки новогодние для сотрудников",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "бизнес игрушка медицина",
+          "url": "/dlya-klinik/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "бирка на игрушку",
+          "url": "/nashivki-birki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 18
+        },
+        {
+          "text": "бирочка на поделку на конкурс \"символ года\" чтобы можно было на ней напечатать ттекст",
+          "url": "/nashivki-birki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "блокноты под джибитсы",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 23
+        },
+        {
+          "text": "бобров игрушки на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "большие игрушки на заказ пвх",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 2
+        },
+        {
+          "text": "большие игрушки под заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 14
+        },
+        {
+          "text": "большие плюшевые игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "большие плюшевые тапочки",
+          "url": "/plyushevye-tapochki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 26
+        },
+        {
+          "text": "брелки pvc на заказ",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 25
+        },
+        {
+          "text": "брелки игрушки на заказ",
+          "url": "/plyushevye-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "брелки из пвх это мягкие или нет",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "брелок жмяуиш смешной",
+          "url": "/plyushevye-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 31
+        },
+        {
+          "text": "брелок из пвх на заказ",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "брелок изготовление на заказ фигурка",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "брелок на заказ мягкий",
+          "url": "/plyushevye-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "брелок на сумку плюшевый",
+          "url": "/plyushevye-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 26
+        },
+        {
+          "text": "брелок пвх",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 44
+        },
+        {
+          "text": "брелок пластиковый с фигуркой",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "брелоки - фигурки животных на заказ",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "брелоки из пвх",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 40
+        },
+        {
+          "text": "брелоки из пвх на заказ москва",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 19
+        },
+        {
+          "text": "брелоки пвх с логотипом",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 18
+        },
+        {
+          "text": "брелоки с животными на заказ",
+          "url": "/plyushevye-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "бренд аксенов игрушки мягкие",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "бренд персонаж дет мира желтая собчка",
+          "url": "/works/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "бренд пластиковых изделий с логотипом в фирте домика",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "брендинг игрушек",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "брендирование игрушек изготовленных на 3d принтере",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "брендирование маленьких фигурок",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "брендированная игрушка",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "брендированные игрушки воронеж",
+          "url": "/igrushki-voronezh/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 2
+        },
+        {
+          "text": "брендированные игрушки на заказ",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "брендированные мишки пластмассовые",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "брендированные плочные игрушки где сделать",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "брещоки из пвх с логотипом",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "буду дилером мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "будущие автоматизации производства мягких игрушек",
+          "url": "/proizvodstvo-igrushek/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "бьются ли игрушки из пвх",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "в архангельск фабрика детских мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "в архангельске фабрика детских мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "в каком городе делают большие мягкие игрушки по пути в приднестровье",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "в каком городе делают мягкие игрушки ближайшие к москве",
+          "url": "/proizvodstvo-igrushek/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "в контакте плюшевый эскиз",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "в нижнем новгороде, фабрика мягких игрушек",
+          "url": "/igrushki-nn/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "в уваровском районе мягкие игрушки на поле",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "валяные игрушки по фото",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 24
+        },
+        {
+          "text": "варианты производства пластиковых игрушек",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "васо производство игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "ваш дизайн на игрушке",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "ваш дизайн на игрушке москва",
+          "url": "/igrushki-s-logotipom/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "ваш дизайн на игрушке мягкой москва",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "вебкамру рф для мягкие купить",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 32
+        },
+        {
+          "text": "вебкамру рф игрушки цена",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 25
+        },
+        {
+          "text": "вебкамру рф мягкие купить",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 49
+        },
+        {
+          "text": "вебкамру рф мягкие цена",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 16
+        },
+        {
+          "text": "взять игрушку на заказ оренбург",
+          "url": "/igrushki-orenburg/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "виды пластиковых игрушек",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "владимир макаров плюшевая игрушка",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "волгоград пушистая компания",
+          "url": "/igrushki-volgograd/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "врезать фигурку на заказ из пластика",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "все пиздато завод игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "всего делают мягкие игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "выдать игрушку по макету",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "выдув инрушек на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "выпустить брендированные игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "выпустить свой бренд мягких игрушек",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 3
+        },
+        {
+          "text": "вырезные фигуры из пластика",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "вязаная игрушка по фото",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 20
+        },
+        {
+          "text": "вязаные игрушки крючком на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 48
+        },
+        {
+          "text": "вязаные игрушки на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 31
+        },
+        {
+          "text": "где в екатеринбурге можно сделать мягкую игрушку со своим принтом",
+          "url": "/igrushki-ekb/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "где в кирове шьют мягкие игрушки на заказ",
+          "url": "/igrushki-kirov/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "где в ярославской обл производят мягкие игрушки",
+          "url": "/igrushki-yaroslavl/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 3
+        },
+        {
+          "text": "где делают игрушки брянск",
+          "url": "/igrushki-bryansk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "где делают игрушки пуша",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "где делают мягкие игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "где заказать мягкие игрушки с логотипом",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "где заказать пластиковую игрушку изготовление твогое макета",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "где заказать плюшевую игрушку со своим дизайном",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "где изготавливают игрушки в липецке",
+          "url": "/igrushki-lipetsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "где изготавливают мягкую игрушку ярославль",
+          "url": "/igrushki-yaroslavl/",
+          "shows": 1,
+          "clicks": 1,
+          "position": 4
+        },
+        {
+          "text": "где купить в екатеринбурге оптом мягкие игрушки",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 48
+        },
+        {
+          "text": "где можно заказать плюшевую игрушку на заказ",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "где можно заказать сшить игрушку по фотографии",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "где можно набить мягкую игрушку томск",
+          "url": "/igrushki-tomsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "где можно сделать игрушку мягкую",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 22
+        },
+        {
+          "text": "где можно сделать мягкую игрушку своими руками",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 44
+        },
+        {
+          "text": "где можно сделать свою игрушку",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 15
+        },
+        {
+          "text": "где можно сделать свою игрушку пластиковую",
+          "url": "/plastic-igrushki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "где можно сшить игрушку маскот?",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "где найти производителя мерча плюшевых игрушек для моего бренда",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 4
+        },
+        {
+          "text": "где производят мягкие игрушки в россии",
+          "url": "/proizvodstvo-igrushek/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "где производят мягкую игрушку ровер",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "где сделать мягкую игрушку с сердцем в ростове на дону",
+          "url": "/igrushki-rnd/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "где сейчас шьют игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "где создавать игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "где сшить маскоты в казахстане быстро",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "где шьют игрушки",
+          "url": "/proizvodstvo-igrushek/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "готовы к сотрудничеству с мягкими игрушками",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "грушки ииз пвх",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "делаем игрушки по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "делаем игрушку на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "делаем маскоты производство",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "делать мягкие игрушки в москве",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 16
+        },
+        {
+          "text": "делают игрушки в магазине",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "делают ли брелоки из пвх",
+          "url": "/pvc-brelki/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "делают ли игрушки мягкие под заказ по фото",
+          "url": "/igrushki-po-foto/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "детали из пвх на заказ не литьем",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "детектор эльбрус мягкая игрушка",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 16
+        },
+        {
+          "text": "детская мягкая игрушка производство",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "детские игрушки на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 16
+        },
+        {
+          "text": "детские игрушки на заказ в махачкале",
+          "url": "/igrushki-mahachkala/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 7
+        },
+        {
+          "text": "детские мягкие игрушки оптом от производителя",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 47
+        },
+        {
+          "text": "детские мягкие подушки игрушки оптом",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 44
+        },
+        {
+          "text": "детские товары производство",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "джиббитс производство",
+          "url": "/dzhibitsy/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "джиббитсы по своим эскизам",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "джиббитсы производство",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "джибитсы значки на заказ",
+          "url": "/dzhibitsy/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "джибитсы изготовление",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 17
+        },
+        {
+          "text": "джибитсы изготовление москва",
+          "url": "/dzhibitsy/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 22
+        },
+        {
+          "text": "джибитсы на заказ с логотипом 10 штук",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "джибитсы под заказ от 2 штук",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "джибицы на заказ",
+          "url": "/dzhibitsy/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "для кого работает бренд плюшевых игрушек",
+          "url": "/soft-toys/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 8
+        },
+        {
+          "text": "договор на производство маскотов",
+          "url": "/mascots/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 5
+        },
+        {
+          "text": "дёмино рыбинск игрушка маскот",
+          "url": "/works/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 11
+        },
+        {
+          "text": "егорьевск производство игрушек и подарков",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        },
+        {
+          "text": "едуи из пвх",
+          "url": "/pvc-figures/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 13
+        },
+        {
+          "text": "есть в хабаровске фабрика игрушек",
+          "url": "/igrushki-khabarovsk/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 2
+        },
+        {
+          "text": "есть ли в екатеринбурге фабрика по производству игрушек",
+          "url": "/igrushki-ekb/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "есть ли в москве предприятия, которые создают мягкие игрушки",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 6
+        },
+        {
+          "text": "есть ли в петрозаводске компании которые делают мягкие игрушки на заказ",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 12
+        },
+        {
+          "text": "есть ли в ростове на дону плюшевый завод",
+          "url": "/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 9
+        },
+        {
+          "text": "есть ли у пятерочки маскот",
+          "url": "/news/maskot-dlya-brenda/",
+          "shows": 1,
+          "clicks": 0,
+          "position": 10
+        }
+      ]
+    }
   }
 ]
