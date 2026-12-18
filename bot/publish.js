@@ -189,4 +189,15 @@ function unpublish(slug) {
   return true;
 }
 
-module.exports = { publish, unpublish, readPosts, sitePages, SITE };
+// Исправить опубликованную статью (Контролёр, bot/reviewer.js): новые поля и пересборка страницы
+function updatePost(slug, patch) {
+  const posts = readPosts();
+  const i = posts.findIndex((p) => p.slug === slug);
+  if (i < 0) return false;
+  posts[i] = { ...posts[i], ...patch };
+  writePosts(posts);
+  fs.writeFileSync(path.join(PROTO, 'news', slug, 'index.html'), renderPage(slug));
+  return true;
+}
+
+module.exports = { publish, unpublish, updatePost, readPosts, sitePages, SITE };

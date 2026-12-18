@@ -155,7 +155,7 @@ async function main() {
   if (process.argv[2] === 'notify') {
     const owner = String(process.env.TELEGRAM_ALLOWED_IDS || '').split(/[\s,;]+/).filter(Boolean)[0];
     const history = JSON.parse(fs.readFileSync(HISTORY, 'utf8'));
-    await require('./telegram').sendMessage(owner, (report(history) + doneThisWeek()).slice(0, 4000));
+    await require('./telegram').sendMessage(owner, (report(history) + doneThisWeek() + require('./reviewer').summary()).slice(0, 4000));
     return;
   }
   const history = await check();

@@ -3,7 +3,7 @@ name: SEO agent
 # Автопилот продвижения, раз в неделю: разведчик замеряет позиции (Яндекс + нейросети),
 # стратег составляет план, SEO-агент пишет статью, сам выбирает обложку и публикует,
 # гео-агент обновляет 3 страницы городов, оптимизатор поднимает 2 страницы к топ-10.
-# Владельцу — один отчёт в Telegram.
+# Контролёр проверяет их работу до публикации. Владельцу — один отчёт в Telegram.
 # Настройки (ключ Gemini, токен бота, ID владельца) — в /opt/pz-bot/.env на сервере.
 
 on:
@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     outputs:
+      blocked: ${{ steps.review.outputs.blocked }}
       changed: ${{ steps.geo.outputs.changed || steps.optimize.outputs.changed || steps.publish.outputs.changed }}
       urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }} ${{ steps.optimize.outputs.urls }}
     steps:
@@ -55,6 +56,7 @@ jobs:
 
       # Разведчик: на каком месте нас называют нейросети — слабые вопросы агент берёт в темы
       - name: Check AI visibility
+        id: visibility
         continue-on-error: true
         env:
           # токен Яндекс Вебмастера: из /opt/pz-bot/.env или из секрета репозитория
@@ -63,6 +65,7 @@ jobs:
 
       # Стратег: план продвижения на неделю — темы статей агенту и задачи владельцу
       - name: Make promotion plan
+        id: strategy
         continue-on-error: true
         run: node bot/strategist.js
 
@@ -90,6 +93,20 @@ jobs:
         continue-on-error: true
         run: node bot/agent.js publish
 
+      # Контролёр: проверяет работу помощников, исправляет ошибки, при поломке сайта откатывает неделю
+      - name: Review helpers' work
+        id: review
+        if: always()
+        continue-on-error: true
+        env:
+          VIS_OUTCOME: ${{ steps.visibility.outcome }}
+          STRAT_OUTCOME: ${{ steps.strategy.outcome }}
+          DRAFT_OUTCOME: ${{ steps.draft.outcome }}
+          GEO_OUTCOME: ${{ steps.geo.outcome }}
+          OPT_OUTCOME: ${{ steps.optimize.outcome }}
+          PUB_OUTCOME: ${{ steps.publish.outcome }}
+        run: node bot/reviewer.js
+
       - name: Save draft to repository
         if: always()
         run: |
@@ -112,14 +129,14 @@ jobs:
   # Статья опубликована или страницы городов обновлены — выкладываем сайт (push от бота сам деплой не запускает)
   deploy:
     needs: draft
-    if: needs.draft.outputs.changed == 'true'
+    if: needs.draft.outputs.changed == 'true' && needs.draft.outputs.blocked == 'false'
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
 
   # Сообщаем Яндексу и Bing об обновлённых страницах городов (IndexNow)
   indexnow:
     needs: [draft, deploy]
-    if: needs.draft.outputs.changed == 'true'
+    if: needs.draft.outputs.changed == 'true' && needs.draft.outputs.blocked == 'false'
     runs-on: ubuntu-latest
     steps:
       - name: Ping search engines

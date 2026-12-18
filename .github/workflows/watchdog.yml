@@ -1,0 +1,49 @@
+name: Watchdog
+
+# Сторож: дважды в день проверяет сайт и доставку заявок, пишет владельцу только при проблемах.
+# Журнал сервера (заявки, письма, службы, диск) берёт по SSH, настройки — из /opt/pz-bot/.env.
+
+on:
+  schedule:
+    # 09:07 и 18:07 по Москве
+    - cron: '7 6,15 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Load settings and server log
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          SSH="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}"
+          $SSH 'cat /opt/pz-bot/.env' > "$RUNNER_TEMP/bot.env"
+          $SSH 'journalctl -u pz-backend --since "-48h" --no-pager -o short-unix | grep -E "Form submission saved|Заявка сохранена в файл|Заявка отправлена|Ошибка отправки письма|SMTP не настроен|Спам отсеян|Form error" | sed -E "s/^([0-9.]+) [^:]+: /\1 /"; echo "---"; systemctl is-active pz-backend nginx; df -P / | tail -1' > "$RUNNER_TEMP/server.txt" || true
+          rm -f ~/.ssh/deploy_key
+          while IFS='=' read -r key value; do
+            case "$key" in ''|\#*) continue ;; esac
+            echo "::add-mask::$value"
+            echo "$key=$value" >> "$GITHUB_ENV"
+          done < "$RUNNER_TEMP/bot.env"
+          rm -f "$RUNNER_TEMP/bot.env"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check site and leads
+        env:
+          SERVER_REPORT: ${{ runner.temp }}/server.txt
+        run: node bot/watchdog.js
