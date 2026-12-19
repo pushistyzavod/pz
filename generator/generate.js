@@ -81,6 +81,16 @@ const hubDlyaBiznesa = {
 /* ---------- Индекс по slug ---------- */
 const landings = [...catalog, ...gifts, ...holidays, ...industriesAll, ...services, ...plastic, ...cities];
 
+// Склеенные дубли: страницы почти повторяли главную страницу своей темы и отнимали у неё позиции.
+// Страницу не собираем, ссылки на неё ведут на главную страницу темы, сервер отдаёт 301 (backend/server.js).
+const MERGED = require('./data/merged.json');
+const merged = landings.filter((p) => MERGED[p.url]);
+fs.copyFileSync(path.join(__dirname, 'data', 'merged.json'), path.join(__dirname, '..', 'backend', 'merged.json')); // сервер читает свою копию
+merged.forEach((p) => {
+  landings.splice(landings.indexOf(p), 1);
+  fs.rmSync(path.join(__dirname, '..', 'prototype', p.slug), { recursive: true, force: true });
+});
+
 // Страницы, закрытые от индексации (noindex, follow) и убранные из sitemap:
 // города-шаблоны без переходов из поиска. Список — data/noindex.json.
 const NOINDEX = new Set(require('./data/noindex.json'));
@@ -190,6 +200,10 @@ const bySlug = {};
 
 // Статьи доступны и по slug 'news-<slug>' для relatedGroups
 articles.forEach((a) => { bySlug[`news-${a.slug}`] = a; });
+// ссылки на склеенные страницы → главная страница темы
+const byUrl = {};
+[...CORE, ...allPages].forEach((p) => { byUrl[p.url] = p; });
+merged.forEach((p) => { bySlug[p.slug] = byUrl[MERGED[p.url]]; });
 
 const all = { bySlug };
 

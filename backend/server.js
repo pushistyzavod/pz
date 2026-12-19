@@ -498,7 +498,7 @@ Object.entries(legacyFileRedirects).forEach(([from, to]) => {
 const legacyRedirects = {
   '/korporativnye-myagkie-igrushki-s-logotipom': '/igrushki-s-logotipom/',
   '/korporativnye-podarki-detyam': '/podarki-detyam-sotrudnikov/',
-  '/proizvodstvo-plastikovyh-figurok': '/plastic-figurki/',
+  '/proizvodstvo-plastikovyh-figurok': '/pvc-figures/',
   '/korporativnye-podarki-na-novyj-god': '/novogodnie-podarki/',
 
   '/korporativnye-podarki-na-8-marta': '/podarki-na-8-marta/',
@@ -517,6 +517,8 @@ const legacyRedirects = {
   '/header': '/',
   '/footer': '/',
 };
+// Склеенные дубли (generator/data/merged.json): страница → главная страница темы
+Object.entries(require(path.join(__dirname, 'merged.json'))).forEach(([from, to]) => { legacyRedirects[from.replace(/\/$/, '')] = to; });
 Object.entries(legacyRedirects).forEach(([from, to]) => {
   app.get(from, (req, res) => res.redirect(301, to));
   // вариант со слешем на конце — туда же, без двойных редиректов

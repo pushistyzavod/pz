@@ -38,7 +38,7 @@ const PAGES = {
     linksTitle: 'Направления производства',
     linksGroups: [
       { title: 'Корпоративные подарки', slugs: ['korporativnye-podarki', 'novogodnie-podarki', 'igrushki-s-logotipom', 'podarochnye-nabory', 'podarki-klientam', 'podarki-sotrudnikam'] },
-      { title: 'Каталог продукции', slugs: ['mascots', 'symbol-goda', 'plyushevye-igrushki', 'pvc-brelki', 'plastic-figurki', 'plyushevye-brelki'] },
+      { title: 'Каталог продукции', slugs: ['mascots', 'symbol-goda', 'plyushevye-igrushki', 'pvc-brelki', 'plyushevye-brelki'] },
       { title: 'По отраслям', slugs: ['dlya-biznesa', 'dlya-bankov', 'dlya-zastroyshchikov', 'dlya-it-kompaniy', 'dlya-shkol', 'dlya-gostinits'] },
       { title: 'Города', slugs: ['igrushki-moskva', 'igrushki-spb', 'igrushki-novosibirsk', 'igrushki-ekb', 'igrushki-kazan', 'igrushki-ulan-ude'] },
     ],
@@ -52,7 +52,7 @@ const PAGES = {
     linksGroups: [
       { title: 'По типу', slugs: ['mascots', 'rostovye-maskoty', 'symbol-goda', 'plyushevye-igrushki', 'plyushevye-brelki', 'bolshie-igrushki', 'malenkiye-igrushki', 'konfetnitsy'] },
       { title: 'По исходникам', slugs: ['igrushki-po-personazhu', 'igrushki-po-foto', 'igrushki-po-eszkizu', 'plyushevyj-medved', 'igrushka-kapibara', 'igrushki-koty'] },
-      { title: 'По задаче', slugs: ['igrushki-s-logotipom', 'igrushki-optom', 'igrushki-na-zakaz', 'promo-igrushki', 'reklamnye-igrushki', 'brendirovannye-igrushki'] },
+      { title: 'По задаче', slugs: ['igrushki-s-logotipom', 'igrushki-optom', 'promo-igrushki', 'reklamnye-igrushki', 'brendirovannye-igrushki'] },
     ],
   },
   'pvc-figures.html': {
@@ -62,7 +62,7 @@ const PAGES = {
     crumbs: [{ url: '/', label: 'Главная' }, { label: 'ПВХ-фигурки' }],
     linksTitle: 'Изделия из ПВХ',
     linksGroups: [
-      { title: 'Фигурки', slugs: ['plastic-figurki', 'figurki-s-logotipom', 'figurki-po-personazhu', 'plastic-igrushki'] },
+      { title: 'Фигурки', slugs: ['figurki-s-logotipom', 'figurki-po-personazhu', 'plastic-igrushki'] },
       { title: 'Мелочёвка', slugs: ['pvc-brelki', 'pvc-fleshki', 'dzhibitsy', 'magnity-pvc', 'pvc-znachki', 'plastic-suveniry'] },
       { title: 'Мягкая альтернатива', slugs: ['plyushevye-brelki', 'malenkiye-igrushki', 'plyushevye-igrushki'] },
     ],
@@ -85,7 +85,7 @@ const PAGES = {
     crumbs: [{ url: '/', label: 'Главная' }, { label: 'Наши работы' }],
     linksTitle: 'Похожие решения',
     linksGroups: [
-      { title: 'Популярные услуги', slugs: ['mascots', 'plastic-figurki', 'korporativnye-podarki', 'symbol-goda', 'pvc-brelki', 'podarochnye-nabory'] },
+      { title: 'Популярные услуги', slugs: ['mascots', 'korporativnye-podarki', 'symbol-goda', 'pvc-brelki', 'podarochnye-nabory'] },
       { title: 'По отраслям', slugs: ['dlya-biznesa', 'dlya-bankov', 'dlya-sportivnyh-komand', 'dlya-it-kompaniy', 'dlya-ritela'] },
     ],
     ctaForm: { formName: 'Заявка: страница «Наши работы»', formHint: 'хотим игрушку как в кейсе про …, тираж 1000 шт' },

@@ -19,7 +19,6 @@
     "/igrushki-koty/",
     "/korporativnye-podarki/",
     "/igrushki-s-logotipom/",
-    "/brendirovannye-igrushki/",
     "/reklamnye-igrushki/",
     "/promo-igrushki/",
     "/biznes-podarki/",
@@ -89,7 +88,6 @@
     "/dlya-delivery/",
     "/dlya-izdatelstv/",
     "/igrushki-optom/",
-    "/igrushki-na-zakaz/",
     "/vyshivka-na-igrushkah/",
     "/pechat-na-igrushkah/",
     "/nashivki-birki/",
@@ -106,7 +104,6 @@
     "/razrabotka-lekal/",
     "/kontrol-kachestva/",
     "/dostavka-po-rf/",
-    "/plastic-figurki/",
     "/figurki-s-logotipom/",
     "/pvc-brelki/",
     "/pvc-fleshki/",
@@ -236,10 +233,10 @@
     "/privacy/"
   ],
   "counts": {
-    "landings": 195,
+    "landings": 192,
     "hubs": 1,
     "articles": 23,
     "core": 8,
-    "total": 227
+    "total": 224
   }
 }

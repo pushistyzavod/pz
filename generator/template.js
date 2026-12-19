@@ -350,9 +350,12 @@ function faqBlock(p) {
 
 function relatedBlock(p, all) {
   const groups = p.relatedGroups || [];
+  const seen = new Set([p.url]);
   const html = groups.map((g) => {
     const links = g.pages.map((slug) => {
       const t = all.bySlug[slug];
+      if (!t || seen.has(t.url)) return '';
+      seen.add(t.url);
       return t ? `<a class="rel" href="${t.url}"><b>${esc(t.linkLabel || t.h1plain)}</b><span>${esc(t.linkDesc || t.desc.slice(0, 72) + '…')}</span></a>` : '';
     }).join('');
     return `<h3>${esc(g.title)}</h3><div class="rel-grid">${links}</div>`;

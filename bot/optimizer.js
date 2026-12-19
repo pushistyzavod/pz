@@ -27,7 +27,7 @@ const plain = (s) => String(s || '').replace(/[<>]/g, '').replace(/"([^"]*)"/g, 
 function landingSlugs() {
   const d = (f) => require(`../generator/data/${f}`);
   const all = [...d('catalog'), ...d('gifts'), ...d('holidays'), ...d('industries'), ...d('industries2'), ...d('services'), ...d('plastic'), ...d('cities')];
-  const noindex = new Set(require('../generator/data/noindex.json'));
+  const noindex = new Set([...require('../generator/data/noindex.json'), ...Object.keys(require('../generator/data/merged.json'))]);
   return new Map(all.filter((p) => !noindex.has(p.url)).map((p) => [`/${p.slug}/`, p.slug]));
 }
 
