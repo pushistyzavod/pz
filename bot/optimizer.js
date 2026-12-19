@@ -80,8 +80,8 @@ async function boostBlock(page, now) {
       },
       required: ['h2', 'paras', 'list', 'faq'],
     },
-    prompt: `Страница ${SITE}${page.url} в Яндексе стоит на ${page.core ? '4–20' : '6–20'} месте по этим запросам (запрос — место — показов за 2 недели):
-${queries.map((q) => `- ${q.text} — ${q.position} — ${q.shows}`).join('\n')}
+    prompt: `${page.note || `Страница ${SITE}${page.url} в Яндексе стоит на ${page.core ? '4–20' : '6–20'} месте по этим запросам (запрос — место — показов за 2 недели):
+${queries.map((q) => `- ${q.text} — ${q.position} — ${q.shows}`).join('\n')}`}
 
 Текст страницы сейчас:
 ${pageText(page.slug)}
@@ -128,4 +128,4 @@ async function run() {
 
 if (require.main === module) run().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { run, pickPages };
+module.exports = { run, pickPages, boostBlock, landingSlugs, pageText };
