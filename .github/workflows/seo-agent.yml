@@ -25,8 +25,8 @@ jobs:
     timeout-minutes: 55
     outputs:
       blocked: ${{ steps.review.outputs.blocked }}
-      changed: ${{ steps.geo.outputs.changed || steps.optimize.outputs.changed || steps.audit.outputs.changed || steps.publish.outputs.changed }}
-      urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }} ${{ steps.optimize.outputs.urls }} ${{ steps.audit.outputs.urls }}
+      changed: ${{ steps.geo.outputs.changed || steps.optimize.outputs.changed || steps.audit.outputs.changed || steps.metrika.outputs.changed || steps.publish.outputs.changed }}
+      urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }} ${{ steps.optimize.outputs.urls }} ${{ steps.audit.outputs.urls }} ${{ steps.metrika.outputs.urls }}
     steps:
       - name: Load bot settings from server
         run: |
@@ -94,6 +94,14 @@ jobs:
           YWT_SECRET: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
         run: YANDEX_WEBMASTER_TOKEN="${YANDEX_WEBMASTER_TOKEN:-$YWT_SECRET}" node bot/pages-audit.js
 
+      # Аналитик Метрики: откуда заявки и с каких страниц уходят ни с чем — слабую страницу дорабатывает
+      - name: Analyze Metrika
+        id: metrika
+        continue-on-error: true
+        env:
+          YWT_SECRET: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
+        run: YANDEX_WEBMASTER_TOKEN="${YANDEX_WEBMASTER_TOKEN:-$YWT_SECRET}" node bot/metrika.js
+
       # Автопилот: агент сам выбирает лучшую обложку и публикует статью недели
       - name: Publish article
         id: publish
@@ -113,6 +121,7 @@ jobs:
           GEO_OUTCOME: ${{ steps.geo.outcome }}
           OPT_OUTCOME: ${{ steps.optimize.outcome }}
           AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+          METRIKA_OUTCOME: ${{ steps.metrika.outcome }}
           PUB_OUTCOME: ${{ steps.publish.outcome }}
         run: node bot/reviewer.js
 
@@ -121,7 +130,7 @@ jobs:
         run: |
           git config user.name "pushistyzavod-bot"
           git config user.email "bot@pushistyzavod.ru"
-          git add bot/drafts bot/visibility.json bot/strategy.json generator/data/geo-boost.json generator/data/seo-boost.json generator/data/noindex.json bot/pages-history.json generator/data/news-posts.json generator/pages-manifest.json prototype
+          git add bot/drafts bot/visibility.json bot/strategy.json generator/data/geo-boost.json generator/data/seo-boost.json generator/data/noindex.json bot/pages-history.json bot/metrika.json generator/data/news-posts.json generator/pages-manifest.json prototype
           git diff --cached --quiet && exit 0
           git commit -m "Помощники: статья недели, замеры, план, обновление страниц городов"
           # npm install --no-save может переписать bot/package.json — иначе git не даст подтянуть main
