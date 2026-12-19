@@ -84,7 +84,8 @@ async function reviewBoosts(report) {
     for (const [slug, block] of Object.entries(now)) {
       if (JSON.stringify(before[slug]) === JSON.stringify(block)) continue;
       report.checked++;
-      const page = path.join(PROTO, slug, 'index.html');
+      const own = path.join(PROTO, slug, 'index.html');
+      const page = fs.existsSync(own) ? own : path.join(PROTO, `${slug}.html`);
       const context = fs.existsSync(page) ? fs.readFileSync(page, 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') : '';
       let fixed = block;
       const r = await aiReview(kind, blockText(block), context);

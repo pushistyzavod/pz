@@ -357,8 +357,17 @@ function relatedBlock(p, all) {
     }).join('');
     return `<h3>${esc(g.title)}</h3><div class="rel-grid">${links}</div>`;
   }).join('');
+  // Ссылки на главные разделы с запросами в тексте ссылки — Яндекс видит, какие страницы основные
+  const core = [
+    ['/soft-toys/', 'Мягкие игрушки на заказ с логотипом'],
+    ['/pvc-figures/', 'ПВХ-фигурки и пластиковые фигурки на заказ'],
+    ['/', 'Фабрика по производству игрушек на заказ'],
+  ];
+  if (p.cluster === 'plastic') core.unshift(core.splice(1, 1)[0]);
+  const coreHtml = `<p class="core-links" style="margin:0 0 22px;font-size:15px">Основные разделы: ${core.filter(([u]) => u !== p.url).map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>`;
   return `<section><div class="container rel-wrap">
   <h2 style="margin-bottom:22px">Смотрите <span>также</span></h2>
+  ${coreHtml}
   ${html}
 </div></section>`;
 }
@@ -423,6 +432,17 @@ function boostBlock(p) {
   return `<section style="padding-top:0"><div class="container">
   <h2>${esc(p.boost.h2)}</h2>
   <div class="prose">${(p.boost.paras || []).map((t) => `<p>${esc(t)}</p>`).join('')}${items ? `<ul>${items}</ul>` : ''}</div>
+</div></section>`;
+}
+
+// Раздел оптимизатора для ручных главных страниц (главная, «Мягкие игрушки», «ПВХ»): вопросы — внутри раздела
+function coreBoostBlock(b) {
+  if (!b) return '';
+  const items = (b.list || []).map((li) => `<li>${esc(li)}</li>`).join('');
+  const faq = (b.faq || []).map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
+  return `<section id="boost"><div class="container">
+  <h2>${esc(b.h2)}</h2>
+  <div class="prose">${(b.paras || []).map((t) => `<p>${esc(t)}</p>`).join('')}${items ? `<ul>${items}</ul>` : ''}${faq}</div>
 </div></section>`;
 }
 
@@ -584,7 +604,7 @@ function renderArticle(a, all) {
     ${a.author ? authorByline(a.author) : ''}
   </div>
 </div></section>`
-    + `<section style="padding-top:26px"><div class="container"><div class="article">${a.cover ? coverFigure(a.cover) : ''}${labelTables(a.body)}${labelTables(a.bodyExtra || '')}</div></div></section>`
+    + `<section style="padding-top:26px"><div class="container"><div class="article">${a.cover ? coverFigure(a.cover) : ''}${labelTables(a.body)}${labelTables(a.bodyExtra || '')}<p class="core-links" style="margin-top:28px;font-size:15px">Заказать на фабрике: <a href="/soft-toys/">мягкие игрушки на заказ с логотипом</a> · <a href="/pvc-figures/">ПВХ-фигурки на заказ</a> · <a href="/">производство игрушек «Пушистый Завод»</a></p></div></div></section>`
 
     + (a.faq ? faqBlock(a) : '')
     + ctaBlock(a)
@@ -594,4 +614,4 @@ function renderArticle(a, all) {
 // Версия css/js в адресах (?v=…) — меняется при каждом изменении site.js, чтобы обновился кэш
 const ASSET_VERSION = '20261219';
 
-module.exports = { renderLanding, renderHub, renderArticle, jsonldOrganization, jsonldLocalBusiness, jsonldBreadcrumb, head, breadcrumbs, ctaBlock, reviewPick, reviewCards, esc, ASSET_VERSION };
+module.exports = { coreBoostBlock, renderLanding, renderHub, renderArticle, jsonldOrganization, jsonldLocalBusiness, jsonldBreadcrumb, head, breadcrumbs, ctaBlock, reviewPick, reviewCards, esc, ASSET_VERSION };

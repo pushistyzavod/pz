@@ -16,12 +16,14 @@ const HISTORY = path.join(__dirname, 'visibility.json');
 const PER_WEEK = 2;
 const REST_DAYS = 28; // страницу трогаем не чаще раза в 4 недели — Яндексу нужно время пересчитать позиции
 const SITE = 'https://pushistyzavod.ru';
+// Ручные главные страницы: блок вставляет generate.js между метками BOOST, файл — prototype/<slug>.html
+const CORE = { '/': 'index', '/soft-toys/': 'soft-toys', '/pvc-figures/': 'pvc-figures' };
 
 const FACTS = 'Фабрика «Пушистый Завод»: мягкие игрушки, маскоты, ростовые костюмы, ПВХ-фигурки, брелоки, магниты, джибитсы и мягкая продукция с логотипом для бизнеса. Производство в Москве, Иваново и Улан-Удэ. Тираж от 100 шт, бесплатный макет за 2–4 дня, сигнальный образец ~10 дней, тираж 3–6 недель, доставка по всей России, работа с юрлицами по договору, сертификаты. Рейтинг 4,6 на Яндекс Картах. Кейс: 13 000 Чебурашек для Фестиваля молодёжи 2026 за 21 день.';
 
 const plain = (s) => String(s || '').replace(/[<>]/g, '').replace(/"([^"]*)"/g, '«$1»').replace(/"/g, '').replace(/\s+/g, ' ').trim();
 
-// Страницы, которые собирает генератор (главная, «Мягкие игрушки» и «ПВХ» — ручные, их не трогаем)
+// Страницы, которые собирает генератор (главная, «Мягкие игрушки» и «ПВХ» — отдельно, см. CORE)
 function landingSlugs() {
   const d = (f) => require(`../generator/data/${f}`);
   const all = [...d('catalog'), ...d('gifts'), ...d('holidays'), ...d('industries'), ...d('industries2'), ...d('services'), ...d('plastic'), ...d('cities')];
@@ -42,14 +44,24 @@ function pickPages(boost, now) {
     pages[url].queries.push(q);
   });
   const rested = (p) => !boost[p.slug] || now - new Date(boost[p.slug].updated).getTime() > REST_DAYS * 864e5;
-  return Object.values(pages).filter(rested).sort((a, b) => b.shows - a.shows).slice(0, PER_WEEK);
+  // Главные страницы: самые денежные запросы. Берём одну в неделю (каждая — примерно раз в месяц), позиции 4–20
+  const core = {};
+  y.queries.filter((q) => q.url && q.position >= 4 && q.position <= 20).forEach((q) => {
+    const url = q.url.replace(SITE, '');
+    if (!CORE[url]) return;
+    (core[url] = core[url] || { url, slug: CORE[url], core: true, shows: 0, queries: [] }).shows += q.shows;
+    core[url].queries.push(q);
+  });
+  const topCore = Object.values(core).filter(rested).sort((a, b) => b.shows - a.shows).slice(0, 1);
+  return [...topCore, ...Object.values(pages).filter(rested).sort((a, b) => b.shows - a.shows).slice(0, PER_WEEK)];
 }
 
 // Текст страницы — чтобы блок не повторял то, что уже написано, и опирался на её факты
 function pageText(slug) {
-  const html = fs.readFileSync(path.join(ROOT, 'prototype', slug, 'index.html'), 'utf8');
+  const own = path.join(ROOT, 'prototype', slug, 'index.html');
+  const html = fs.readFileSync(fs.existsSync(own) ? own : path.join(ROOT, 'prototype', `${slug}.html`), 'utf8');
   const main = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/g, ' ');
-  return main.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 7000);
+  return main.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, fs.existsSync(own) ? 7000 : 14000);
 }
 
 async function boostBlock(page, now) {
@@ -68,7 +80,7 @@ async function boostBlock(page, now) {
       },
       required: ['h2', 'paras', 'list', 'faq'],
     },
-    prompt: `Страница ${SITE}${page.url} в Яндексе стоит на 6–20 месте по этим запросам (запрос — место — показов за 2 недели):
+    prompt: `Страница ${SITE}${page.url} в Яндексе стоит на ${page.core ? '4–20' : '6–20'} месте по этим запросам (запрос — место — показов за 2 недели):
 ${queries.map((q) => `- ${q.text} — ${q.position} — ${q.shows}`).join('\n')}
 
 Текст страницы сейчас:

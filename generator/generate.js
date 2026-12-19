@@ -117,6 +117,17 @@ landings.forEach((p) => {
   p.faq = [...(b.faq || []), ...(p.faq || [])].filter((f) => !seen.has(f.q) && seen.add(f.q)).slice(0, 8);
   if (!p.lastmod || b.updated > p.lastmod) p.lastmod = b.updated;
 });
+// Главные ручные страницы: раздел оптимизатора вставляем между метками BOOST
+const CORE_BOOST = { index: '/', 'soft-toys': '/soft-toys/', 'pvc-figures': '/pvc-figures/' };
+Object.entries(CORE_BOOST).forEach(([slug, url]) => {
+  const file = path.join(OUT, `${slug}.html`);
+  if (!fs.existsSync(file)) return;
+  const html = fs.readFileSync(file, 'utf8');
+  const next = html.replace(/<!-- BOOST:start -->[\s\S]*?<!-- BOOST:end -->/, () => `<!-- BOOST:start -->${T.coreBoostBlock(BOOST[slug])}<!-- BOOST:end -->`);
+  if (next !== html) fs.writeFileSync(file, next, 'utf8');
+  const c = CORE.find((x) => x.url === url);
+  if (c && BOOST[slug]) c.lastmod = BOOST[slug].updated;
+});
 // Ротация отзывов и кейсов: разные страницы показывают разные подборки (анти-дубли контента)
 landings.forEach((p, i) => {
   if (!p.reviewOffset) p.reviewOffset = i % 5;
@@ -335,7 +346,7 @@ function urlEntry(loc, priority, changefreq, lastmod) {
   </url>`;
 }
 const smUrls = [];
-CORE.filter((c) => !c.noindexSitemap).forEach((c) => smUrls.push(urlEntry(c.url, c.priority, 'weekly')));
+CORE.filter((c) => !c.noindexSitemap).forEach((c) => smUrls.push(urlEntry(c.url, c.priority, 'weekly', c.lastmod)));
 landings.filter((p) => !p.noindex).forEach((p) => smUrls.push(urlEntry(p.url, p.cluster === 'cities' ? '0.6' : '0.8', 'monthly', p.lastmod)));
 smUrls.push(urlEntry('/kontakty/', '0.8', 'monthly')); // страницу собирает contacts.js
 smUrls.push(urlEntry(hubDlyaBiznesa.url, '0.8', 'monthly'));
