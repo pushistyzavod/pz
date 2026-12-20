@@ -40,7 +40,7 @@ a{color:var(--blue)}
   .content p,.content li{font-size:14px}
   .req{padding:16px 18px;font-size:13.5px;line-height:1.65;border-radius:14px}
 }
-</style>
+/* Фон «Стёжка»: мягкие ленты со строчкой по краям страницы, поверх фона блоков (смешиваются с ним) */body{position:relative}body::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;background:url(/prototype/images/bg-stitch.svg) center 140px/1600px auto repeat-y}@media(max-width:1239px){body::after{display:none}}</style>
 <link rel="canonical" href="https://pushistyzavod.ru/privacy/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
