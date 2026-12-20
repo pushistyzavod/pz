@@ -341,7 +341,7 @@ function clientsBlock() {
 }
 
 function faqBlock(p) {
-  return `<section class="soft"><div class="container">
+  return `<section class="soft faq-sec"><div class="container">
   <h2>Частые <span>вопросы</span></h2>
   <p class="lead">Собрали ответы на вопросы, которые задают чаще всего. Не нашли свой — позвоните ${C.COMPANY.phone}, расскажем.</p>
   <div class="faq">${p.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a">${esc(f.a)}</div></details>`).join('')}</div>
@@ -615,6 +615,6 @@ function renderArticle(a, all) {
 }
 
 // Версия css/js в адресах (?v=…) — меняется при каждом изменении site.js, чтобы обновился кэш
-const ASSET_VERSION = '20261220b';
+const ASSET_VERSION = '20261220c';
 
 module.exports = { coreBoostBlock, renderLanding, renderHub, renderArticle, jsonldOrganization, jsonldLocalBusiness, jsonldBreadcrumb, head, breadcrumbs, ctaBlock, reviewPick, reviewCards, esc, ASSET_VERSION };
