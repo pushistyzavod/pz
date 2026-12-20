@@ -233,7 +233,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
   .trust-grid,.steps,.foot{grid-template-columns:1fr}
   .works-grid{grid-template-columns:1fr 1fr}
 }
-</style>
+/* Фон «Стёжка»: группы лент с двойной строчкой у края экрана (stitch-r — справа, stitch-l — слева). Только на широких экранах */@media(min-width:1280px){.stitch-r,.stitch-l{position:relative}.stitch-r::after,.stitch-l::after{content:"";position:absolute;top:60px;width:224px;height:240px;pointer-events:none;mix-blend-mode:multiply;z-index:1;background:no-repeat 0 0/100% 100%}.stitch-r::after{right:0;background-image:url(/prototype/images/stitch-r.svg)}.stitch-l::after{left:0;background-image:url(/prototype/images/stitch-l.svg)}}@media(min-width:1600px){.stitch-r::after,.stitch-l::after{width:280px;height:300px}}@media(min-width:1280px){.stitch-deco{position:absolute;top:60px;right:0;width:224px;height:240px;pointer-events:none;mix-blend-mode:multiply;z-index:1;background:url(/prototype/images/stitch-r.svg) no-repeat 0 0/100% 100%}}@media(max-width:1279px){.stitch-deco{display:none}}@media(min-width:1600px){.stitch-deco{width:280px;height:300px}}</style>
 <link rel="canonical" href="https://pushistyzavod.ru/pvc-figures/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -288,7 +288,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
 
 <!-- ГЕРОЙ КАТЕГОРИИ -->
 
-<section class="chero">
+<section class="chero"><span class="stitch-deco" aria-hidden="true"></span>
   <div class="container">
     <div class="crumbs"><a href="/">Главная</a> / <a href="/#products">Что производим</a> / <span>Пластиковые фигурки из ПВХ</span></div>
     <div class="chero-inner">
@@ -430,7 +430,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
 </section>
 
 <!-- ПРИМЕРЫ РАБОТ -->
-<section id="works">
+<section id="works" class="stitch-l">
   <div class="container">
     <h2>ПВХ-фигурки на заказ: <span>примеры работ</span></h2>
     <p class="lead">Реализованные партии изделий из ПВХ и пластика с фото и тиражами — всё изготовлено на нашей фабрике.</p>
@@ -527,7 +527,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
 <!-- BOOST:start --><!-- BOOST:end -->
 
 <!-- FAQ -->
-<section id="faq">
+<section id="faq" class="stitch-r">
   <div class="container" style="max-width:840px">
     <h2 class="center">Вопросы о фигурках <span>из ПВХ и пластика</span></h2>
     <p class="lead center">По изделиям из ПВХ на заказ</p>

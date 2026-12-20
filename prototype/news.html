@@ -52,7 +52,7 @@ section{padding:56px 0}
 
 @media(max-width:1040px){.container{padding:0 24px}.grid{grid-template-columns:1fr 1fr}.pagehead h1{font-size:34px}}
 @media(max-width:560px){.container{padding:0 16px}.grid{grid-template-columns:1fr}}
-</style>
+/* Фон «Стёжка»: группы лент с двойной строчкой у края экрана (stitch-r — справа, stitch-l — слева). Только на широких экранах */@media(min-width:1280px){.stitch-r,.stitch-l{position:relative}.stitch-r::after,.stitch-l::after{content:"";position:absolute;top:60px;width:224px;height:240px;pointer-events:none;mix-blend-mode:multiply;z-index:1;background:no-repeat 0 0/100% 100%}.stitch-r::after{right:0;background-image:url(/prototype/images/stitch-r.svg)}.stitch-l::after{left:0;background-image:url(/prototype/images/stitch-l.svg)}}@media(min-width:1600px){.stitch-r::after,.stitch-l::after{width:280px;height:300px}}@media(min-width:1280px){.stitch-deco{position:absolute;top:60px;right:0;width:224px;height:240px;pointer-events:none;mix-blend-mode:multiply;z-index:1;background:url(/prototype/images/stitch-r.svg) no-repeat 0 0/100% 100%}}@media(max-width:1279px){.stitch-deco{display:none}}@media(min-width:1600px){.stitch-deco{width:280px;height:300px}}</style>
 <link rel="canonical" href="https://pushistyzavod.ru/news/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -74,7 +74,7 @@ section{padding:56px 0}
 <body>
 
 <!-- ЗАГОЛОВОК -->
-<div class="pagehead">
+<div class="pagehead" style="position:relative"><span class="stitch-deco" aria-hidden="true"></span>
   <div class="container">
     <div class="crumbs"><a href="/">Главная</a> / <span>Новости</span></div>
     <span class="eyebrow">Блог и новости</span>
@@ -84,7 +84,7 @@ section{padding:56px 0}
 </div>
 
 <!-- ЛЕНТА -->
-<section>
+<section class="stitch-l">
   <div class="container">
     
 <div class="grid" id="feed">
@@ -340,7 +340,7 @@ section{padding:56px 0}
 
 
 <!-- SEO: FAQ (генерируется generator/update-core.js) -->
-<section style="padding:0 0 60px">
+<section class="stitch-r" style="padding:0 0 60px">
   <div class="container">
     <h2 style="margin:0 0 22px">Частые вопросы</h2>
     <div style="display:flex;flex-direction:column;gap:10px">

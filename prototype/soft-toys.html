@@ -239,7 +239,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
   .trust-grid,.steps,.foot{grid-template-columns:1fr}
   .works-grid{grid-template-columns:1fr 1fr}
 }
-</style>
+/* Фон «Стёжка»: группы лент с двойной строчкой у края экрана (stitch-r — справа, stitch-l — слева). Только на широких экранах */@media(min-width:1280px){.stitch-r,.stitch-l{position:relative}.stitch-r::after,.stitch-l::after{content:"";position:absolute;top:60px;width:224px;height:240px;pointer-events:none;mix-blend-mode:multiply;z-index:1;background:no-repeat 0 0/100% 100%}.stitch-r::after{right:0;background-image:url(/prototype/images/stitch-r.svg)}.stitch-l::after{left:0;background-image:url(/prototype/images/stitch-l.svg)}}@media(min-width:1600px){.stitch-r::after,.stitch-l::after{width:280px;height:300px}}@media(min-width:1280px){.stitch-deco{position:absolute;top:60px;right:0;width:224px;height:240px;pointer-events:none;mix-blend-mode:multiply;z-index:1;background:url(/prototype/images/stitch-r.svg) no-repeat 0 0/100% 100%}}@media(max-width:1279px){.stitch-deco{display:none}}@media(min-width:1600px){.stitch-deco{width:280px;height:300px}}</style>
 <link rel="canonical" href="https://pushistyzavod.ru/soft-toys/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -293,7 +293,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
 </header>
 
 <!-- ГЕРОЙ КАТЕГОРИИ -->
-<section class="chero">
+<section class="chero"><span class="stitch-deco" aria-hidden="true"></span>
   <div class="container">
     <div class="crumbs"><a href="/">Главная</a> / <a href="/#products">Что производим</a> / <span>Мягкие игрушки</span></div>
     <div class="chero-inner">
@@ -524,7 +524,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Чебурашки «Пушистого Завода» на гала-концерте Международного фестиваля молодёжи 2026","description":"13 000 мягких Чебурашек, сшитых за 21 день, в футболках с эмблемой Международного фестиваля молодёжи 2026 у участников гала-концерта закрытия в Екатеринбурге. Фрагмент трансляции Первого канала.","thumbnailUrl":"https://pushistyzavod.ru/prototype/images/cases/festival-molodezhi-2026-efir.jpg","contentUrl":"https://pushistyzavod.ru/prototype/video/festival-molodezhi-2026.mp4","uploadDate":"2026-10-24","duration":"PT32S","publisher":{"@id":"https://pushistyzavod.ru/#org"}}</script>
 
 <!-- ПРИМЕРЫ РАБОТ -->
-<section id="works">
+<section id="works" class="stitch-l">
   <div class="container">
     <h2>Плюшевые игрушки на заказ: <span>примеры работ</span></h2>
     <p class="lead">Реализованные партии мягких игрушек с фактами: для кого делали, какой тираж и за сколько дней.</p>
@@ -599,7 +599,7 @@ footer a{display:block;padding:5px 0;opacity:.85}footer a:hover{opacity:1;color:
 <!-- BOOST:start --><!-- BOOST:end -->
 
 <!-- FAQ -->
-<section id="faq">
+<section id="faq" class="stitch-r">
   <div class="container" style="max-width:840px">
     <h2 class="center">Вопросы о заказе <span>мягких игрушек</span></h2>
     <p class="lead center">По мягким игрушкам на заказ</p>
