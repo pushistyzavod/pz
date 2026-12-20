@@ -64,7 +64,7 @@ function pageText(slug) {
   return main.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, fs.existsSync(own) ? 7000 : 14000);
 }
 
-async function boostBlock(page, now) {
+async function boostBlock(page, now, feedback = '') {
   const queries = page.queries.sort((a, b) => b.shows - a.shows).slice(0, 15);
   const { text } = await ask({
     fast: true,
@@ -89,10 +89,10 @@ ${pageText(page.slug)}
 Справка о фабрике: ${FACTS}
 
 Напиши новый раздел для этой страницы, который лучше отвечает на эти запросы: что человек хочет узнать, набирая их, и как это заказать у нас. Используй формулировки запросов естественно, каждую 1–2 раза, без перечисления ключевых слов. Не повторяй абзацы, которые уже есть на странице.
-Правила: только факты из текста страницы и справки; не называй цены; не придумывай клиентов, цифры и сроки; не обещай гарантий; если запрос про штучный заказ (1 игрушка), честно напиши, что мы работаем с тиражами от 100 шт.`,
+Правила: только факты из текста страницы и справки; не называй цены; не придумывай клиентов, цифры и сроки; не обещай гарантий; если запрос про штучный заказ (1 игрушка), честно напиши, что мы работаем с тиражами от 100 шт.${feedback}`,
   });
   const r = parseJson(text);
-  return {
+  const block = {
     h2: plain(r.h2),
     paras: (r.paras || []).map(plain).filter(Boolean).slice(0, 3),
     list: (r.list || []).map(plain).filter(Boolean).slice(0, 6),
@@ -100,6 +100,12 @@ ${pageText(page.slug)}
     queries: queries.slice(0, 5).map((q) => ({ text: q.text, position: q.position })),
     updated: new Date(now).toISOString().slice(0, 10),
   };
+  // Редактор уникальности: новый раздел не должен повторять тексты сайта — иначе одна попытка переписать
+  const u = require('./uniqueness').repeats([...block.paras, ...block.list, ...block.faq.map((f) => f.a)].join(' '));
+  if (u.uniqueness >= 75) return block;
+  if (feedback) throw new Error(`раздел повторяет другие страницы сайта (${u.uniqueness}% уникальности)`);
+  console.log(`   ${page.url}: уникальность раздела ${u.uniqueness}% — переписываю`);
+  return boostBlock(page, now, `\n\nВажно: прошлый вариант почти дословно повторял тексты других страниц сайта (${u.matches.map((m) => m.url).join(', ')}). Эти фразы уже есть на сайте — не используй их и не пересказывай близко к тексту:\n${u.sentences.map((t) => '- ' + t).join('\n')}`);
 }
 
 async function run() {

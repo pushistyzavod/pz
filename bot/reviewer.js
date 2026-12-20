@@ -35,7 +35,7 @@ const blockText = (b) => [b.h2, ...(b.paras || []), ...(b.list || []), ...(b.faq
 
 // 1. Шаги автопилота: outcome каждого помощника передаёт workflow
 function agentFailures() {
-  const names = { VIS: 'Разведчик (замеры)', STRAT: 'Стратег', DRAFT: 'Автор статьи', GEO: 'Гео-помощник', OPT: 'Оптимизатор страниц', AUDIT: 'Ревизор страниц', METRIKA: 'Аналитик Метрики', PUB: 'Публикация статьи' };
+  const names = { VIS: 'Разведчик (замеры)', STRAT: 'Стратег', DRAFT: 'Автор статьи', GEO: 'Гео-помощник', OPT: 'Оптимизатор страниц', AUDIT: 'Ревизор страниц', METRIKA: 'Аналитик Метрики', UNIQ: 'Редактор уникальности', PUB: 'Публикация статьи' };
   return Object.entries(names).filter(([k]) => process.env[`${k}_OUTCOME`] === 'failure').map(([, n]) => n);
 }
 

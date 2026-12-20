@@ -246,6 +246,11 @@ function quality(a) {
   if ((a.bodyHtml.match(/<a href="\//g) || []).length < 2) issues.push('нужно 3–4 ссылки на страницы сайта');
   if (/₽|руб\./.test(a.bodyHtml) && /наш|фабрик/i.test(a.bodyHtml)) issues.push('проверить: в тексте есть цены');
   if ((a.faq || []).length < 4) issues.push('нужно 5 вопросов-ответов');
+  // Редактор уникальности: статья не должна пересказывать страницы сайта близко к тексту
+  try {
+    const u = require('./uniqueness').repeats(a.bodyHtml);
+    if (u.uniqueness < 85) issues.push(`текст на ${100 - u.uniqueness}% повторяет страницы сайта (${u.matches.map((m) => m.url).join(', ')}) — перепиши своими словами, особенно эти фразы:\n${u.sentences.map((t) => '- ' + t).join('\n')}`);
+  } catch (e) { console.log('    проверка уникальности не удалась:', e.message); }
   return issues;
 }
 
@@ -312,6 +317,7 @@ async function makeDraft() {
     photos: [],
     problems: fc.problems || [], words: words(article.bodyHtml),
   };
+  try { draft.uniqueness = require('./uniqueness').repeats(article.bodyHtml).uniqueness; console.log(`    уникальность относительно сайта: ${draft.uniqueness}%`); } catch (e) { /* не мешает публикации */ }
   photos.forEach((ph, i) => {
     fs.writeFileSync(path.join(DRAFTS, `${id}-${i + 1}.jpg`), ph.buf);
     draft.photos.push({ file: `${id}-${i + 1}.jpg`, width: ph.width, height: ph.height, caption: ph.caption, url: ph.url });

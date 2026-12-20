@@ -96,6 +96,9 @@ merged.forEach((p) => {
 const NOINDEX = new Set(require('./data/noindex.json'));
 const { stripHtml } = require('./strip-prices');
 const { apply: applyIndustryFacts } = require('./industry-facts');
+// уникальные версии повторных абзацев от Редактора уникальности (bot/uniqueness.js)
+const UT = require('./unique-texts');
+const UNIQUE = UT.load();
 landings.forEach((p) => { if (NOINDEX.has(p.url)) p.noindex = true; });
 // Отраслевые страницы без прямых кейсов: уникальные тексты (data/industry-texts.js)
 const INDUSTRY_TEXTS = require('./data/industry-texts');
@@ -127,16 +130,22 @@ landings.forEach((p) => {
   p.faq = [...(b.faq || []), ...(p.faq || [])].filter((f) => !seen.has(f.q) && seen.add(f.q)).slice(0, 8);
   if (!p.lastmod || b.updated > p.lastmod) p.lastmod = b.updated;
 });
+// Редактор уникальности переписал абзацы — страница обновилась
+landings.forEach((p) => {
+  const u = UNIQUE[p.url];
+  if (u && (!p.lastmod || u.updated > p.lastmod)) p.lastmod = u.updated;
+});
 // Главные ручные страницы: раздел оптимизатора вставляем между метками BOOST
 const CORE_BOOST = { index: '/', 'soft-toys': '/soft-toys/', 'pvc-figures': '/pvc-figures/' };
 Object.entries(CORE_BOOST).forEach(([slug, url]) => {
   const file = path.join(OUT, `${slug}.html`);
   if (!fs.existsSync(file)) return;
   const html = fs.readFileSync(file, 'utf8');
-  const next = html.replace(/<!-- BOOST:start -->[\s\S]*?<!-- BOOST:end -->/, () => `<!-- BOOST:start -->${T.coreBoostBlock(BOOST[slug])}<!-- BOOST:end -->`);
+  const next = UT.apply(html.replace(/<!-- BOOST:start -->[\s\S]*?<!-- BOOST:end -->/, () => `<!-- BOOST:start -->${T.coreBoostBlock(BOOST[slug])}<!-- BOOST:end -->`), UNIQUE[url]);
   if (next !== html) fs.writeFileSync(file, next, 'utf8');
   const c = CORE.find((x) => x.url === url);
   if (c && BOOST[slug]) c.lastmod = BOOST[slug].updated;
+  if (c && UNIQUE[url] && (!c.lastmod || UNIQUE[url].updated > c.lastmod)) c.lastmod = UNIQUE[url].updated;
 });
 // Ротация отзывов и кейсов: разные страницы показывают разные подборки (анти-дубли контента)
 landings.forEach((p, i) => {
@@ -233,7 +242,7 @@ function writePage(urlPath, html) {
   fs.mkdirSync(dir, { recursive: true });
   // Цены в данных генератора не утверждены владельцем — на страницы их не выводим (см. no-prices.js)
   // отраслевые страницы — тексты и примеры по реальным работам (industry-facts.js)
-  fs.writeFileSync(path.join(dir, 'index.html'), applyIndustryFacts(stripHtml(html), urlPath), 'utf8');
+  fs.writeFileSync(path.join(dir, 'index.html'), UT.apply(applyIndustryFacts(stripHtml(html), urlPath), UNIQUE[urlPath]), 'utf8');
 }
 
 let count = 0;

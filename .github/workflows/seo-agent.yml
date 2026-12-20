@@ -25,8 +25,8 @@ jobs:
     timeout-minutes: 55
     outputs:
       blocked: ${{ steps.review.outputs.blocked }}
-      changed: ${{ steps.geo.outputs.changed || steps.optimize.outputs.changed || steps.audit.outputs.changed || steps.metrika.outputs.changed || steps.publish.outputs.changed }}
-      urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }} ${{ steps.optimize.outputs.urls }} ${{ steps.audit.outputs.urls }} ${{ steps.metrika.outputs.urls }}
+      changed: ${{ steps.geo.outputs.changed || steps.optimize.outputs.changed || steps.audit.outputs.changed || steps.metrika.outputs.changed || steps.uniq.outputs.changed || steps.publish.outputs.changed }}
+      urls: ${{ steps.publish.outputs.urls }} ${{ steps.geo.outputs.urls }} ${{ steps.optimize.outputs.urls }} ${{ steps.audit.outputs.urls }} ${{ steps.metrika.outputs.urls }} ${{ steps.uniq.outputs.urls }}
     steps:
       - name: Load bot settings from server
         run: |
@@ -102,6 +102,12 @@ jobs:
           YWT_SECRET: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
         run: YANDEX_WEBMASTER_TOKEN="${YANDEX_WEBMASTER_TOKEN:-$YWT_SECRET}" node bot/metrika.js
 
+      # Редактор уникальности: тексты страниц не должны повторять друг друга — на 10 худших страницах переписывает повторные абзацы
+      - name: Make texts unique
+        id: uniq
+        continue-on-error: true
+        run: node bot/uniqueness.js
+
       # Автопилот: агент сам выбирает лучшую обложку и публикует статью недели
       - name: Publish article
         id: publish
@@ -122,6 +128,7 @@ jobs:
           OPT_OUTCOME: ${{ steps.optimize.outcome }}
           AUDIT_OUTCOME: ${{ steps.audit.outcome }}
           METRIKA_OUTCOME: ${{ steps.metrika.outcome }}
+          UNIQ_OUTCOME: ${{ steps.uniq.outcome }}
           PUB_OUTCOME: ${{ steps.publish.outcome }}
         run: node bot/reviewer.js
 
@@ -130,7 +137,10 @@ jobs:
         run: |
           git config user.name "pushistyzavod-bot"
           git config user.email "bot@pushistyzavod.ru"
-          git add bot/drafts bot/visibility.json bot/strategy.json generator/data/geo-boost.json generator/data/seo-boost.json generator/data/noindex.json bot/pages-history.json bot/metrika.json generator/data/news-posts.json generator/pages-manifest.json prototype
+          # добавляем только существующие файлы: один отсутствующий путь ломает весь git add и неделя не сохраняется
+          for f in bot/drafts bot/visibility.json bot/strategy.json generator/data/geo-boost.json generator/data/seo-boost.json generator/data/noindex.json bot/pages-history.json bot/metrika.json generator/data/unique-texts.json bot/uniqueness.json generator/data/news-posts.json generator/pages-manifest.json prototype; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           git diff --cached --quiet && exit 0
           git commit -m "Помощники: статья недели, замеры, план, обновление страниц городов"
           # npm install --no-save может переписать bot/package.json — иначе git не даст подтянуть main
