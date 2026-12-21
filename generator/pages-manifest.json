@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "landings": [
     "/mascots/",
     "/rostovye-maskoty/",
@@ -198,6 +198,7 @@
     "/dlya-biznesa/"
   ],
   "articles": [
+    "/news/poshiv-igrushek-optom-po-eskizu/",
     "/news/sertifikat-na-myagkie-igrushki-tr-ts-008-2011/",
     "/news/gde-zakazat-pvh-figurki-s-logotipom/",
     "/news/kto-delaet-igrushki-talismany-dlya-meropriyatiy/",
@@ -235,8 +236,8 @@
   "counts": {
     "landings": 192,
     "hubs": 1,
-    "articles": 23,
+    "articles": 24,
     "core": 8,
-    "total": 224
+    "total": 225
   }
 }
